@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>International Relations · Association of Professional Chefs Nigeria</title>
+    <meta name="description" content="APCN International Relations — connecting Nigerian chefs to the global culinary community through the pioneering South Africa delegation, Worldchefs Congress, African Chefs United, WAFFEST, and international training opportunities." />
+    <link rel="icon" type="image/jpeg" href="./LOGO.jpeg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        /* ────────────── RESET & VARIABLES ────────────── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* APCN Tri-Colour Palette */
+            --color-white: #FFFFFF;
+            --color-off-white: #F7FAF8;
+            --color-green: #008751;
+            --color-green-dark: #006B40;
+            --color-green-light: #E6F5EE;
+            --color-red: #C8102E;
+            --color-red-dark: #A00D24;
+            --color-red-light: #FDECEF;
+
+            /* Dark surfaces */
+            --bg-dark: #0A2E1F;
+            --bg-surface: #0E3D2A;
+            --bg-surface-light: #145A3E;
+            --bg-light: var(--color-off-white);
+            --bg-card: rgba(10, 46, 31, 0.78);
+
+            --border-color: rgba(255, 255, 255, 0.10);
+            --border-dark: rgba(0, 135, 81, 0.12);
+            --border-accent: rgba(0, 135, 81, 0.25);
+
+            --text-main: #0A2E1F;
+            --text-on-dark: #F0F7F3;
+            --text-secondary: #C5D9CE;
+            --text-muted: #6B8579;
+            --text-muted-dark: #4a5568;
+
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --radius: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --radius-pill: 50px;
+            --transition: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+            --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.10);
+            --shadow-glow: 0 0 60px rgba(0, 135, 81, 0.10);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--color-green);
+            color: var(--color-white);
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ────────────── SCROLLBAR ────────────── */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--color-off-white); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-green);
+            border-radius: 10px;
+        }
+
+        /* ────────────── ANIMATIONS ────────────── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .animate-on-scroll.delay-1 { transition-delay: 0.08s; }
+        .animate-on-scroll.delay-2 { transition-delay: 0.16s; }
+        .animate-on-scroll.delay-3 { transition-delay: 0.24s; }
+        .animate-on-scroll.delay-4 { transition-delay: 0.32s; }
+        .animate-on-scroll.delay-5 { transition-delay: 0.40s; }
+        .animate-on-scroll.delay-6 { transition-delay: 0.48s; }
+
+        /* ────────────── TOP BAR ────────────── */
+        .topbar {
+            background: var(--bg-dark);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            padding: 0.45rem 0;
+            position: relative;
+            z-index: 1001;
+        }
+        .topbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+        }
+        .topbar-info {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .topbar-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color var(--transition);
+        }
+        .topbar-info span:hover { color: var(--color-white); }
+        .topbar-info i {
+            color: var(--color-red);
+            font-size: 0.7rem;
+        }
+        .topbar-rc {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            letter-spacing: 0.3px;
+        }
+
+        /* ────────────── HEADER ────────────── */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 3px solid var(--color-green);
+            transition: all var(--transition);
+        }
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.99);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 82px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-mark {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            object-fit: cover;
+            box-shadow: 0 6px 14px rgba(0, 135, 81, 0.25);
+            border: 2px solid var(--color-red);
+            transition: transform var(--transition);
+        }
+        .logo:hover .logo-mark { transform: scale(1.05) rotate(-3deg); }
+        .logo-text {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.03em;
+            color: var(--color-green-dark);
+            line-height: 1;
+        }
+        .logo-text span { color: var(--color-red); }
+        .logo-sub {
+            font-size: 0.62rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.25rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color var(--transition);
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: var(--color-red);
+            border-radius: 4px;
+            transition: width var(--transition);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--color-red); }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* ─── HAMBURGER ─── */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+            z-index: 1002;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--color-green-dark);
+            border-radius: 4px;
+            transition: all var(--transition);
+            transform-origin: center;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); background: var(--color-red); }
+        .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); background: var(--color-red); }
+
+        /* ─── MOBILE SIDEBAR ─── */
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            max-width: 85vw;
+            height: 100vh;
+            background: var(--color-white);
+            border-left: 1px solid var(--border-dark);
+            padding: 2rem 1.75rem;
+            z-index: 2000;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            box-shadow: -10px 0 60px rgba(0, 0, 0, 0.15);
+        }
+        .mobile-sidebar.open { right: 0; }
+        .mobile-sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 2px solid var(--color-green);
+        }
+        .mobile-close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: color var(--transition);
+        }
+        .mobile-close-btn:hover { color: var(--color-red); }
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            flex: 1;
+        }
+        .mobile-nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0.9rem 1rem;
+            border-radius: var(--radius);
+            color: var(--text-main);
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all var(--transition);
+            border: 1px solid transparent;
+        }
+        .mobile-nav-links a i {
+            width: 24px;
+            font-size: 1rem;
+            color: var(--color-green);
+            opacity: 0.6;
+        }
+        .mobile-nav-links a:hover,
+        .mobile-nav-links a.active {
+            background: var(--color-green-light);
+            color: var(--color-green-dark);
+            border-color: var(--border-accent);
+        }
+        .mobile-nav-links a:hover i,
+        .mobile-nav-links a.active i { opacity: 1; }
+        .mobile-sidebar-footer {
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--border-dark);
+        }
+        .mobile-sidebar-footer .btn { width: 100%; justify-content: center; }
+        .mobile-contact-info {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .mobile-contact-info span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .mobile-contact-info i { color: var(--color-red); width: 18px; font-size: 0.75rem; }
+
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 46, 31, 0.50);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 1999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .sidebar-overlay.active { opacity: 1; pointer-events: all; }
+
+        /* ────────────── BUTTONS ────────────── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--color-green);
+            color: var(--color-white);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 0.85rem 1.9rem;
+            border-radius: var(--radius-pill);
+            border: none;
+            transition: all var(--transition);
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 8px 22px rgba(0, 135, 81, 0.22);
+            font-family: var(--font-body);
+        }
+        .btn:hover {
+            background: var(--color-green-dark);
+            color: var(--color-white);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(0, 135, 81, 0.30);
+        }
+        .btn-red {
+            background: var(--color-red);
+            box-shadow: 0 8px 22px rgba(200, 16, 46, 0.22);
+        }
+        .btn-red:hover {
+            background: var(--color-red-dark);
+            box-shadow: 0 14px 30px rgba(200, 16, 46, 0.30);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--color-green-dark);
+            border: 2px solid var(--color-green);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: var(--color-green);
+            color: var(--color-white);
+        }
+        .btn-outline-white {
+            background: transparent;
+            color: var(--color-white);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            box-shadow: none;
+        }
+        .btn-outline-white:hover {
+            background: var(--color-white);
+            color: var(--color-green-dark);
+            border-color: var(--color-white);
+        }
+
+        /* ────────────── COMMON ────────────── */
+        .section-padding { padding: 6rem 0; }
+        .section-padding-sm { padding: 4rem 0; }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--color-green-light);
+            border: 1px solid var(--border-accent);
+            color: var(--color-green-dark);
+            padding: 6px 18px;
+            border-radius: var(--radius-pill);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .badge-pill i { font-size: 0.65rem; color: var(--color-red); }
+
+        .badge-pill.on-dark {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: var(--color-white);
+        }
+        .badge-pill.on-dark i { color: var(--color-red-light); }
+
+        .section-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 3.5rem auto;
+        }
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2.75rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--color-green-dark);
+        }
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-top: 0.75rem;
+        }
+        .section-header .badge-pill { margin-bottom: 0.75rem; }
+
+        .divider-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-green), var(--color-red));
+            border-radius: 4px;
+            margin: 1rem auto 0 auto;
+        }
+
+        /* ══════════════════════════════════════════
+           PAGE HERO
+           ══════════════════════════════════════════ */
+        .page-hero {
+            position: relative;
+            padding: 4.5rem 0 5rem 0;
+            background:
+                linear-gradient(160deg, rgba(10, 46, 31, 0.95) 0%, rgba(10, 46, 31, 0.86) 55%, rgba(0, 107, 64, 0.92) 100%),
+                url('./pruy.jpeg');
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            color: var(--color-white);
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 80% 15%, rgba(200, 16, 46, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 5% 90%, rgba(0, 135, 81, 0.22) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .page-hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 880px;
+        }
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        .breadcrumb a { transition: color var(--transition); }
+        .breadcrumb a:hover { color: var(--color-white); }
+        .breadcrumb i { font-size: 0.55rem; opacity: 0.6; }
+        .breadcrumb .current { color: var(--color-red-light); }
+        .page-hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3.15rem;
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+        }
+        .page-hero p {
+            font-size: 1.08rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 720px;
+        }
+
+        /* ══════════════════════════════════════════
+           INTRO SPLIT
+           ══════════════════════════════════════════ */
+        .intro-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .intro-visual {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background:
+                linear-gradient(160deg, rgba(10, 46, 31, 0.40), rgba(0, 107, 64, 0.60)),
+                url('./pruy.jpeg');
+            background-size: cover;
+            background-position: center;
+            box-shadow: var(--shadow-card);
+            border: 6px solid var(--color-white);
+        }
+        .intro-visual::after {
+            content: '🌍';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        .intro-content h2 {
+            font-family: var(--font-heading);
+            font-size: 2.55rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--color-green-dark);
+            margin-bottom: 1.25rem;
+        }
+        .intro-content > p {
+            color: var(--text-muted-dark);
+            font-size: 1rem;
+            line-height: 1.85;
+            margin-bottom: 1rem;
+        }
+
+        /* ══════════════════════════════════════════
+           PIONEERING DELEGATION
+           ══════════════════════════════════════════ */
+        .delegation-section {
+            background: linear-gradient(180deg, var(--color-off-white) 0%, #EDF6F1 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .delegation-section::before {
+            content: '🇳🇬';
+            position: absolute;
+            left: -10px;
+            top: 10px;
+            font-size: 8rem;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        .delegation-note {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            border-left: 6px solid var(--color-green);
+            border-right: 6px solid var(--color-red);
+            box-shadow: var(--shadow-card);
+            padding: 2rem 2.25rem;
+            max-width: 900px;
+            margin: 0 auto 3rem auto;
+            position: relative;
+            z-index: 1;
+        }
+        .delegation-note p {
+            color: var(--text-muted-dark);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        .delegation-note p strong { color: var(--color-green-dark); }
+
+        .delegation-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .delegate-card {
+            background: var(--color-white);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem 1rem 1.6rem;
+            text-align: center;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .delegate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--color-green);
+            transition: background var(--transition);
+        }
+        .delegate-card:nth-child(even)::before { background: var(--color-red); }
+        .delegate-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--border-accent);
+        }
+        .delegate-card.is-leader {
+            border-color: var(--border-accent);
+            box-shadow: 0 14px 40px rgba(0, 135, 81, 0.14);
+        }
+        .delegate-card.is-leader::before { background: linear-gradient(90deg, var(--color-green), var(--color-red)); }
+
+        .delegate-photo {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 1.1rem auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--color-red);
+            background: var(--color-green-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+        }
+        .delegate-card:nth-child(even) .delegate-photo {
+            border-color: var(--color-green);
+            background: var(--color-red-light);
+        }
+        .delegate-card:hover .delegate-photo { transform: scale(1.05); }
+        .delegate-photo i {
+            font-size: 2rem;
+            color: var(--color-green);
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .delegate-card:nth-child(even) .delegate-photo i { color: var(--color-red); }
+        .delegate-photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+        }
+
+        .delegate-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--color-green-dark);
+            line-height: 1.3;
+            margin-bottom: 0.25rem;
+        }
+        .delegate-card .delegate-role {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            color: var(--color-red);
+        }
+        .delegate-tag {
+            display: inline-block;
+            margin-top: 0.75rem;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--color-green-dark);
+            background: var(--color-green-light);
+            border: 1px solid var(--border-accent);
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+        }
+
+        /* ══════════════════════════════════════════
+           GLOBAL PARTNERS & EXPOS
+           ══════════════════════════════════════════ */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .partner-card {
+            background: var(--color-white);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem 2rem;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .partner-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--color-green);
+        }
+        .partner-card:nth-child(even)::before { background: var(--color-red); }
+        .partner-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--border-accent);
+        }
+        .partner-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        .partner-icon {
+            flex-shrink: 0;
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: var(--color-green-light);
+            color: var(--color-green-dark);
+            border: 2px solid var(--color-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            transition: all var(--transition);
+        }
+        .partner-card:nth-child(even) .partner-icon {
+            background: var(--color-red-light);
+            color: var(--color-red);
+            border-color: var(--color-green);
+        }
+        .partner-card:hover .partner-icon {
+            transform: rotate(-5deg) scale(1.06);
+        }
+        .partner-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.22rem;
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--color-green-dark);
+            padding-top: 0.2rem;
+        }
+        .partner-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted-dark);
+            line-height: 1.75;
+        }
+
+        /* ══════════════════════════════════════════
+           BENEFITS SECTION
+           ══════════════════════════════════════════ */
+        .benefits-section {
+            background:
+                linear-gradient(135deg, rgba(0, 107, 64, 0.96) 0%, rgba(10, 46, 31, 0.96) 100%);
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+        .benefits-section::before {
+            content: '✈️';
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 12rem;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+        .benefits-section .section-header h2 { color: var(--color-white); }
+        .benefits-section .section-header p { color: var(--text-secondary); }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all var(--transition);
+        }
+        .benefit-card:hover {
+            background: rgba(255, 255, 255, 0.10);
+            border-color: rgba(255, 255, 255, 0.28);
+            transform: translateY(-5px);
+        }
+        .benefit-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--color-red-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin: 0 auto 1rem auto;
+            border: 2px solid rgba(255, 255, 255, 0.20);
+            transition: all var(--transition);
+        }
+        .benefit-card:hover .benefit-icon {
+            background: var(--color-red);
+            color: var(--color-white);
+            border-color: var(--color-red);
+            transform: scale(1.1);
+        }
+        .benefit-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        .benefit-card p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ────────────── CTA BAND ────────────── */
+        .cta-band {
+            background:
+                linear-gradient(135deg, rgba(0, 107, 64, 0.96) 0%, rgba(10, 46, 31, 0.96) 100%);
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-band::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 85% 20%, rgba(200, 16, 46, 0.20) 0%, transparent 55%);
+            pointer-events: none;
+        }
+        .cta-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+        .cta-inner h2 {
+            font-family: var(--font-heading);
+            font-size: 2.15rem;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+        }
+        .cta-inner p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+        .cta-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* ────────────── FOOTER ────────────── */
+        .footer {
+            background: var(--bg-dark);
+            border-top: 6px solid var(--color-green);
+            padding: 4rem 0 2rem 0;
+            color: var(--text-on-dark);
+            position: relative;
+        }
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--color-green) 0%, var(--color-white) 50%, var(--color-red) 100%);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand .logo-text { color: var(--color-white); }
+        .footer-brand .logo-text span { color: var(--color-red-light); }
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.7;
+            max-width: 340px;
+            margin-top: 1rem;
+        }
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+        .footer-social a:hover {
+            background: var(--color-red);
+            color: var(--color-white);
+            border-color: var(--color-red);
+            transform: translateY(-3px);
+        }
+        .footer h4 {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--color-white);
+            position: relative;
+            display: inline-block;
+        }
+        .footer h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 28px;
+            height: 3px;
+            background: var(--color-red);
+            border-radius: 2px;
+        }
+        .footer ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        .footer ul a {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer ul a:hover {
+            color: var(--color-white);
+            transform: translateX(4px);
+        }
+        .footer ul a i { font-size: 0.6rem; opacity: 0.5; color: var(--color-red-light); }
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .footer-bottom a {
+            color: var(--text-secondary);
+            transition: color var(--transition);
+        }
+        .footer-bottom a:hover { color: var(--color-red-light); }
+        .footer-bottom-links { display: flex; gap: 1.5rem; }
+
+        /* ────────────── RESPONSIVE ────────────── */
+        @media (max-width: 1024px) {
+            .page-hero h1 { font-size: 2.5rem; }
+            .intro-split { grid-template-columns: 1fr; gap: 3rem; }
+            .intro-visual { max-width: 480px; margin: 0 auto; }
+            .delegation-grid { grid-template-columns: repeat(3, 1fr); }
+            .partners-grid { grid-template-columns: 1fr; }
+            .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { gap: 0.65rem; }
+            .nav-links a { font-size: 0.72rem; }
+            .topbar-rc { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 1.25rem; }
+            .section-padding { padding: 4rem 0; }
+            .section-padding-sm { padding: 3rem 0; }
+            .page-hero { padding: 3rem 0 3.5rem 0; }
+            .page-hero h1 { font-size: 2.05rem; }
+            .page-hero p { font-size: 1rem; }
+            .section-header h2 { font-size: 2rem; }
+            .section-header { margin-bottom: 2.5rem; }
+            .nav-links { display: none; }
+            .header .nav-cta .btn { display: none; }
+            .hamburger { display: flex; }
+            .topbar-info { gap: 0.75rem; }
+            .topbar-info span { font-size: 0.7rem; }
+            .intro-content h2 { font-size: 2rem; }
+            .delegation-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+            .delegation-note { padding: 1.75rem 1.5rem; }
+            .partner-card { padding: 1.75rem 1.5rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .footer-bottom-links { flex-wrap: wrap; justify-content: center; }
+            .cta-inner h2 { font-size: 1.65rem; }
+            .cta-actions { width: 100%; }
+            .cta-actions .btn { flex: 1 1 auto; }
+        }
+
+        @media (max-width: 480px) {
+            .page-hero h1 { font-size: 1.72rem; }
+            .section-header h2 { font-size: 1.6rem; }
+            .mobile-sidebar { width: 100%; max-width: 100vw; padding: 1.5rem 1.25rem; }
+            .delegation-grid { grid-template-columns: 1fr; }
+            .benefits-grid { grid-template-columns: 1fr; }
+            .delegate-card { padding: 1.4rem 0.75rem 1.25rem; }
+            .delegate-photo { width: 76px; height: 76px; }
+            .delegate-photo i { font-size: 1.6rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ───── TOP BAR ───── -->
+    <div class="topbar" role="banner" aria-label="Top bar">
+        <div class="container topbar-content">
+            <div class="topbar-info">
+                <span><i class="fas fa-envelope" aria-hidden="true"></i> info@apcn.org.ng</span>
+                <span><i class="fas fa-phone" aria-hidden="true"></i> +234 (0) 800 000 0000</span>
+                <span><i class="fas fa-location-dot" aria-hidden="true"></i> Lagos &amp; Abuja, Nigeria</span>
+            </div>
+            <div class="topbar-rc">Est. 2011 &nbsp;|&nbsp; CAC Registered 2012 &nbsp;|&nbsp; 🇳🇬 Proudly Nigerian</div>
+        </div>
+    </div>
+
+    <!-- ───── HEADER ───── -->
+    <header class="header" role="navigation" aria-label="Main navigation" id="header">
+        <div class="container nav-container">
+            <a class="logo" href="index.html" aria-label="Association of Professional Chefs Nigeria — Home">
+                <img class="logo-mark" src="./LOGO.jpeg" alt="APCN logo" />
+                <div>
+                    <div class="logo-text">APCN<span>.</span></div>
+                    <span class="logo-sub">Association of Professional Chefs Nigeria</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <ul class="nav-links" aria-label="Primary navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="leadership.html">Leadership</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="events.html">Training</a></li>
+                <li><a href="international.html" class="active" aria-current="page">International Relations</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="registration.html" class="btn btn-red">Join APCN</a>
+                <!-- Hamburger -->
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ───── MOBILE SIDEBAR ───── -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="mobile-sidebar" id="mobileSidebar" role="dialog" aria-label="Mobile navigation">
+        <div class="mobile-sidebar-header">
+            <div class="logo">
+                <img class="logo-mark" src="./LOGO.jpeg" alt="APCN logo" style="width:42px;height:42px;border-radius:11px;" />
+                <div>
+                    <div class="logo-text" style="font-size:1.3rem;">APCN<span>.</span></div>
+                </div>
+            </div>
+            <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <ul class="mobile-nav-links">
+            <li><a href="index.html"><i class="fas fa-house"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-book-open"></i> About</a></li>
+            <li><a href="membership.html"><i class="fas fa-user-plus"></i> Membership Benefits</a></li>
+            <li><a href="leadership.html"><i class="fas fa-user-tie"></i> Leadership</a></li>
+            <li><a href="achievements.html"><i class="fas fa-trophy"></i> Milestones</a></li>
+            <li><a href="events.html"><i class="fas fa-calendar-check"></i> Events &amp; Training</a></li>
+            <li><a href="international.html" class="active"><i class="fas fa-globe-africa"></i> International Relations</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+
+        <div class="mobile-sidebar-footer">
+            <a href="registration.html" class="btn btn-red">
+                Join APCN <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <div class="mobile-contact-info">
+                <span><i class="fas fa-envelope"></i> info@apcn.org.ng</span>
+                <span><i class="fas fa-phone"></i> +234 (0) 800 000 0000</span>
+                <span><i class="fas fa-location-dot"></i> Lagos &amp; Abuja, Nigeria</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ───── PAGE HERO ───── -->
+   
+
+    
+
+    <!-- ───── GLOBAL PARTNERS & EXPOS ───── -->
+    <section class="section-padding" id="partners" aria-labelledby="partners-title">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="badge-pill">Our Global Network</div>
+                <h2 id="partners-title">Partnerships &amp; Expos</h2>
+                <p>
+                    APCN actively engages with leading global culinary bodies and participates in major
+                    international expos and festivals.
+                </p>
+                <div class="divider-line"></div>
+            </div>
+
+            <div class="partners-grid">
+
+                <article class="partner-card animate-on-scroll delay-1">
+                    <div class="partner-head">
+                        <div class="partner-icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
+                        <h3>Worldchefs Congress &amp; Expo</h3>
+                    </div>
+                    <p>
+                        APCN members have the opportunity to attend and participate in the World Association of
+                        Chefs Societies (Worldchefs) global congress — engaging with chefs from over 100 countries,
+                        attending masterclasses, and witnessing the latest culinary innovations.
+                    </p>
+                </article>
+
+                <article class="partner-card animate-on-scroll delay-2">
+                    <div class="partner-head">
+                        <div class="partner-icon"><i class="fas fa-earth-africa" aria-hidden="true"></i></div>
+                        <h3>African Chefs United &amp; HAAPI</h3>
+                    </div>
+                    <p>
+                        APCN collaborates with African Chefs United and participates in the HAAPI Food Festival,
+                        fostering pan-African culinary unity, sharing indigenous food knowledge, and showcasing
+                        Nigerian cuisine to the rest of the continent.
+                    </p>
+                </article>
+
+                <article class="partner-card animate-on-scroll delay-3">
+                    <div class="partner-head">
+                        <div class="partner-icon"><i class="fas fa-drumstick-bite" aria-hidden="true"></i></div>
+                        <h3>West Africa Food Festival (WAFFEST)</h3>
+                    </div>
+                    <p>
+                        Co-conceived by APCN and the Chefs Association of Ghana, WAFFEST is a premier regional
+                        festival. APCN will lead a delegation of over 40 chefs, judges, and officials to WAFFEST 2026
+                        in The Gambia — representing all six Nigerian geopolitical zones.
+                    </p>
+                </article>
+
+                <article class="partner-card animate-on-scroll delay-4">
+                    <div class="partner-head">
+                        <div class="partner-icon"><i class="fas fa-utensils" aria-hidden="true"></i></div>
+                        <h3>Korean Culture Center of Nigeria</h3>
+                    </div>
+                    <p>
+                        Through cultural exchange initiatives, selected APCN members have been trained by the Korean
+                        Culture Center of Nigeria on Korean cuisine. These cross-cultural exchanges broaden our
+                        members' culinary repertoire and foster international goodwill.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ───── BENEFITS SECTION ───── -->
+    <section class="benefits-section section-padding" id="benefits" aria-labelledby="benefits-title">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="badge-pill on-dark">
+                    <i class="fas fa-plane" aria-hidden="true"></i> Why It Matters
+                </div>
+                <h2 id="benefits-title">Benefits of International Exposure</h2>
+                <p>
+                    Global engagement is not just about travel — it is about transforming the standard of Nigerian
+                    culinary practice.
+                </p>
+                <div class="divider-line"></div>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card animate-on-scroll delay-1">
+                    <div class="benefit-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+                    <h3>Skills Upgrade</h3>
+                    <p>Exposure to new techniques, global trends, and modern kitchen technology.</p>
+                </div>
+
+                <div class="benefit-card animate-on-scroll delay-2">
+                    <div class="benefit-icon"><i class="fas fa-handshake" aria-hidden="true"></i></div>
+                    <h3>Global Networking</h3>
+                    <p>Connect with internationally renowned chefs, mentors, and industry leaders.</p>
+                </div>
+
+                <div class="benefit-card animate-on-scroll delay-3">
+                    <div class="benefit-icon"><i class="fas fa-award" aria-hidden="true"></i></div>
+                    <h3>International Recognition</h3>
+                    <p>Competing and representing Nigeria elevates professional profiles globally.</p>
+                </div>
+
+                <div class="benefit-card animate-on-scroll delay-4">
+                    <div class="benefit-icon"><i class="fas fa-bowl-food" aria-hidden="true"></i></div>
+                    <h3>Cultural Exchange</h3>
+                    <p>Showcase Nigerian indigenous cuisine while learning from other food cultures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ───── CTA BAND ───── -->
+    <section class="cta-band section-padding-sm">
+        <div class="container cta-inner">
+            <div class="animate-on-scroll">
+                <h2>Represent Nigeria on the World Stage</h2>
+                <p>
+                    Join APCN to access international opportunities, exchange programmes, and global competitions.
+                    Your journey to global culinary excellence starts here.
+                </p>
+            </div>
+            <div class="cta-actions animate-on-scroll delay-1">
+                <a href="registration.html" class="btn btn-red">
+                    Join APCN <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a href="contact.html" class="btn btn-outline-white">Contact the Secretariat</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ───── FOOTER ───── -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="logo" href="index.html" aria-label="APCN home" style="margin-bottom: 0.5rem;">
+                        <img class="logo-mark" src="./LOGO.jpeg" alt="APCN logo" style="width:44px;height:44px;border-radius:12px;" />
+                        <div>
+                            <div class="logo-text" style="font-size:1.4rem;">APCN<span>.</span></div>
+                            <span class="logo-sub" style="color: var(--text-secondary);">Association of Professional Chefs Nigeria</span>
+                        </div>
+                    </a>
+                    <p>
+                        Promoting professionalism, unity, excellence, and the global recognition of Nigerian culinary talent —
+                        since 2011.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/apcn_national/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About &amp; History</a></li>
+                        <li><a href="achievements.html"><i class="fas fa-chevron-right"></i> Achievements</a></li>
+                        <li><a href="international.html"><i class="fas fa-chevron-right"></i> International</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Membership</h4>
+                    <ul>
+                        <li><a href="registration.html"><i class="fas fa-chevron-right"></i> Join APCN</a></li>
+                        <li><a href="membership.html"><i class="fas fa-chevron-right"></i> Member Benefits</a></li>
+                        <li><a href="events.html"><i class="fas fa-chevron-right"></i> Training &amp; Certification</a></li>
+                        <li><a href="events.html"><i class="fas fa-chevron-right"></i> Events &amp; Competitions</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="events.html"><i class="fas fa-chevron-right"></i> Culinary Education</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> Food Heritage</a></li>
+                        <li><a href="events.html"><i class="fas fa-chevron-right"></i> Youth Development</a></li>
+                        <li><a href="achievements.html"><i class="fas fa-chevron-right"></i> News &amp; Updates</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2025 Association of Professional Chefs Nigeria (APCN). All rights reserved.</span>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ────────────── SCRIPTS ────────────── -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            /* ── Scroll animations (Intersection Observer) ── */
+            const animateElements = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+            animateElements.forEach(el => observer.observe(el));
+
+            /* ── Header scroll effect ── */
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 60) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            /* ── Smooth in-page anchor links ── */
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (!href || href === '#') return;
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        const offset = 90;
+                        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                        closeSidebar();
+                    }
+                });
+            });
+
+            /* ── MOBILE SIDEBAR ── */
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobileSidebar = document.getElementById('mobileSidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+
+            function openSidebar() {
+                mobileSidebar.classList.add('open');
+                sidebarOverlay.classList.add('active');
+                hamburgerBtn.classList.add('active');
+                hamburgerBtn.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSidebar() {
+                mobileSidebar.classList.remove('open');
+                sidebarOverlay.classList.remove('active');
+                hamburgerBtn.classList.remove('active');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+
+            hamburgerBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                mobileSidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+            });
+
+            mobileCloseBtn.addEventListener('click', closeSidebar);
+            sidebarOverlay.addEventListener('click', closeSidebar);
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && mobileSidebar.classList.contains('open')) closeSidebar();
+            });
+
+            document.querySelectorAll('.mobile-nav-links a').forEach(link =>
+                link.addEventListener('click', closeSidebar)
+            );
+
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768 && mobileSidebar.classList.contains('open')) closeSidebar();
+            });
+
+            console.log('🌍 APCN — International Relations. Connecting Nigerian chefs to the world.');
+        });
+    </script>
+</body>
+</html>
