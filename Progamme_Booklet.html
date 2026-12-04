@@ -22,13 +22,13 @@
         }
 
         :root {
-            --green: #008751;
-            --green-dark: #0A2E1F;
-            --green-light: #E6F5EE;
-            --red: #C8102E;
-            --red-light: #FDECEF;
-            --gold: #D4AF37;
-            --gold-dark: #B5952F;
+            --green: #526579;
+            --green-dark: #243447;
+            --green-light: #EEF2F5;
+            --red: #667085;
+            --red-light: #F1F3F5;
+            --gold: #B89A5A;
+            --gold-dark: #9B814B;
             --white: #FFFFFF;
             --off-white: #F9F9F9;
             --text-dark: #1A1A1A;
@@ -102,7 +102,7 @@
             left: 10mm;
             right: 10mm;
             bottom: 10mm;
-            border: 2px solid var(--gold);
+            border: 1px solid var(--gold);
             pointer-events: none;
             opacity: 0.5;
         }
@@ -113,7 +113,7 @@
             left: 12mm;
             right: 12mm;
             bottom: 12mm;
-            border: 1px solid var(--green);
+            border: 1px solid #D6DDE4;
             pointer-events: none;
             opacity: 0.3;
         }
@@ -158,7 +158,7 @@
         .divider {
             width: 80px;
             height: 3px;
-            background: linear-gradient(90deg, var(--green), var(--gold), var(--red));
+            background: linear-gradient(90deg, var(--green-dark), var(--gold));
             margin: 0 auto 2rem auto;
             border-radius: 3px;
         }
@@ -166,7 +166,7 @@
         /* Image Placeholders */
         .img-placeholder {
             background: var(--off-white);
-            border: 2px dashed var(--gold);
+            border: 1px dashed #C7D0D9;
             border-radius: 8px;
             display: flex;
             flex-direction: column;
@@ -232,6 +232,72 @@
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
         .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .committee-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem 0.75rem; }
+        .committee-grid .portrait { aspect-ratio: 1 / 1; margin-bottom: 0.5rem; }
+        .committee-grid .profile-name { font-size: 0.85rem; }
+        .committee-grid .profile-title { font-size: 0.65rem; }
+
+        /* Compact leadership roster kept together on one page */
+        .leadership-one-page { padding: 14mm; }
+        .leadership-one-page .section-label { margin-bottom: 0.25rem; }
+        .leadership-one-page .section-title { font-family: var(--font-serif); letter-spacing: 0.2px; }
+        .leadership-one-page .divider { margin-bottom: 0.9rem; }
+        .leadership-roster {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.7rem;
+            align-items: stretch;
+        }
+        .leadership-roster.featured-roster {
+            width: min(100%, 125mm);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin: 0 auto 0.8rem;
+        }
+        .leadership-roster .profile-card {
+            position: relative;
+            padding: 0.55rem 0.5rem 0.65rem;
+            border: 1px solid #DCE2E8;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FB 100%);
+            box-shadow: 0 2px 7px rgba(36, 52, 71, 0.06);
+            break-inside: avoid;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .leadership-roster .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 22%;
+            right: 22%;
+            height: 3px;
+            border-radius: 0 0 3px 3px;
+            background: linear-gradient(90deg, var(--green-dark), var(--gold));
+        }
+        .leadership-roster .portrait {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            margin: 0.15rem 0 0.45rem;
+            border-radius: 7px;
+            background: var(--green-light);
+        }
+        .leadership-roster .portrait img { object-position: center 25%; }
+        .leadership-roster .profile-name {
+            font-size: 0.73rem;
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+        }
+        .leadership-roster .profile-title {
+            display: block;
+            font-size: 0.56rem;
+            line-height: 1.3;
+            letter-spacing: 0.45px;
+            color: #667085;
+        }
+        .leadership-roster.featured-roster .portrait { max-width: 42mm; }
+        .leadership-roster.featured-roster .profile-name { font-size: 0.9rem; }
+        .leadership-roster.featured-roster .profile-title { font-size: 0.65rem; }
 
         /* Profile Cards (For leadership) */
         .profile-card {
@@ -259,95 +325,60 @@
 
         /* ────────────── PAGE SPECIFIC STYLES ────────────── */
 
-        /* Cover Page */
-        .cover-page {
-            background: linear-gradient(135deg, var(--green-dark) 0%, #061a11 100%);
-            color: var(--white);
+        /* Cover Page (Image-based) */
+        .cover-page-image {
+            background: var(--green-dark);
+            padding: 0;
             justify-content: center;
             align-items: center;
             text-align: center;
         }
-        .cover-page::before, .cover-page::after { border-color: var(--gold); opacity: 0.8; }
-        .cover-logo {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 1.5rem auto;
-            border-radius: 50%;
-            border: 3px solid var(--gold);
-            background: var(--white);
+        .cover-page-image::before,
+        .cover-page-image::after {
+            display: none;
+        }
+        .cover-page-image .page-content {
+            padding: 0;
+            margin: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 10px;
-        }
-        .cover-logo img { width: 100%; height: 100%; object-fit: contain; }
-        .cover-org {
-            font-family: var(--font-heading);
-            font-size: 1.2rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 0.5rem;
-            color: var(--gold);
-        }
-        .cover-title {
-            font-family: var(--font-serif);
-            font-size: 4rem;
-            font-weight: 700;
-            line-height: 1;
-            margin-bottom: 1rem;
-            color: var(--white);
-        }
-        .cover-title span { color: var(--red); }
-        .cover-subtitle {
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            font-weight: 600;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 2rem;
-        }
-        .cover-theme {
-            font-family: var(--font-body);
-            font-size: 1.1rem;
-            font-style: italic;
-            color: var(--off-white);
-            margin-bottom: 3rem;
-            padding: 1rem;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            border-bottom: 1px solid rgba(255,255,255,0.2);
-        }
-        .cover-image {
             width: 100%;
-            height: 300px;
-            border-radius: 12px;
-            border: 3px solid var(--gold);
-            margin-bottom: 2rem;
-            background: #112d20; /* Fallback for cover */
+            height: 100%;
         }
-        .cover-details {
-            font-family: var(--font-heading);
-            font-size: 1rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            color: var(--white);
-            display: flex;
+        .cover-page-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Back Cover (Image-based) */
+        .back-cover-image {
+            background: var(--green-dark);
+            padding: 0;
             justify-content: center;
-            gap: 1.5rem;
             align-items: center;
+            text-align: center;
         }
-        .cover-details span { color: var(--gold); }
-        .cover-footer {
-            position: absolute;
-            bottom: 20mm;
-            left: 20mm;
-            right: 20mm;
-            font-family: var(--font-heading);
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: var(--gold);
-            text-transform: uppercase;
+        .back-cover-image::before,
+        .back-cover-image::after {
+            display: none;
+        }
+        .back-cover-image .page-content {
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+        .back-cover-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         /* Table Page */
@@ -490,50 +521,25 @@
             font-weight: 700;
         }
 
-        /* Back Cover */
-        .back-cover {
-            background: var(--green-dark);
-            color: var(--white);
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
-        .back-cover .cover-logo { border-color: var(--gold); }
-        .back-cover h2 {
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--gold);
-            letter-spacing: 2px;
-            margin-bottom: 1rem;
-        }
-        .back-cover p {
-            font-family: var(--font-serif);
-            font-size: 1.1rem;
-            font-style: italic;
-            color: var(--off-white);
-            margin-bottom: 2rem;
-        }
-        .back-cover .contact-info {
-            font-size: 0.9rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-        }
-        .back-cover .contact-info i {
-            color: var(--gold);
-            margin-right: 8px;
-        }
-
         /* Print Media Query */
         @media print {
-            body { background: transparent; padding: 0; display: block; }
+            @page { size: A4; margin: 0; }
+            body { background: #FFFFFF; padding: 0; display: block; }
             .print-controls { display: none; }
             .page {
                 box-shadow: none;
-                width: 100%;
-                min-height: 100vh;
+                width: 210mm;
+                height: 297mm;
+                min-height: 0;
                 margin: 0;
                 page-break-after: always;
+                break-after: page;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .cover-page-image,
+            .back-cover-image {
+                padding: 0;
             }
         }
 
@@ -548,8 +554,18 @@
             .grid-2, .grid-3, .grid-4, .split-layout, .roadmap-grid {
                 grid-template-columns: 1fr;
             }
+            .leadership-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .leadership-roster.featured-roster { width: 100%; }
             .cover-title { font-size: 2.5rem; }
             .section-title { font-size: 1.8rem; }
+        }
+        @media (max-width: 480px) {
+            .leadership-one-page { padding: 12mm; }
+            .leadership-roster { gap: 0.55rem; }
+            .leadership-roster .profile-card { padding: 0.45rem 0.35rem 0.55rem; }
+            .leadership-roster .profile-name { font-size: 0.68rem; }
+            .leadership-roster .profile-title { font-size: 0.52rem; }
+            .leadership-roster.featured-roster .profile-name { font-size: 0.8rem; }
         }
     </style>
 </head>
@@ -563,126 +579,11 @@
     </div>
 
     <!-- ══════════════════════════════════════════
-         PAGE 1: COVER
+         PAGE 1: COVER (IMAGE-BASED — r1.jpeg)
          ══════════════════════════════════════════ -->
-    <div class="page cover-page">
+    <div class="page cover-page-image">
         <div class="page-content">
-            <style>
-                .cover-page .page-content {
-                    align-items: center;
-                    justify-content: flex-start;
-                    padding-top: 2mm;
-                }
-                .cover-page .cover-logo {
-                    width: 104px;
-                    height: 104px;
-                    margin-bottom: 10mm;
-                    box-shadow: 0 12px 28px rgba(0,0,0,.28), 0 0 0 7px rgba(212,175,55,.10);
-                    position: relative;
-                }
-                .cover-page .cover-logo::after {
-                    content: "";
-                    position: absolute;
-                    inset: -10px;
-                    border: 1px solid rgba(212,175,55,.65);
-                    border-radius: 50%;
-                }
-                .cover-kicker {
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    width: 100%;
-                    max-width: 150mm;
-                    margin-bottom: 4mm;
-                    color: var(--gold);
-                    font-family: var(--font-heading);
-                    font-size: .68rem;
-                    font-weight: 800;
-                    letter-spacing: 3.2px;
-                    text-transform: uppercase;
-                }
-                .cover-kicker::before, .cover-kicker::after {
-                    content: "";
-                    height: 1px;
-                    flex: 1;
-                    background: linear-gradient(90deg, transparent, rgba(212,175,55,.85));
-                }
-                .cover-kicker::after { background: linear-gradient(90deg, rgba(212,175,55,.85), transparent); }
-                .cover-page .cover-org {
-                    margin: 0 0 7mm;
-                    font-size: 1rem;
-                    letter-spacing: 4px;
-                }
-                .cover-page .cover-title {
-                    max-width: 170mm;
-                    margin: 0;
-                    font-size: 3.65rem;
-                    line-height: .88;
-                    letter-spacing: -1.5px;
-                    text-transform: uppercase;
-                    text-shadow: 0 8px 22px rgba(0,0,0,.24);
-                }
-                .cover-page .cover-title span {
-                    display: inline-block;
-                    font-family: var(--font-serif);
-                    font-size: .58em;
-                    font-style: italic;
-                    transform: translateY(-2mm);
-                    margin: 0 2mm;
-                }
-                .cover-page .cover-subtitle {
-                    margin: 5mm 0 6mm;
-                    font-size: 1.05rem;
-                    letter-spacing: 9px;
-                }
-                .cover-rule {
-                    width: 55mm;
-                    height: 2px;
-                    margin: 0 auto 5mm;
-                    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-                }
-                .cover-page .cover-theme {
-                    max-width: 145mm;
-                    margin: 0 0 7mm;
-                    padding: 3mm 8mm;
-                    border: 0;
-                    border-radius: 100px;
-                    background: rgba(255,255,255,.055);
-                    font-family: var(--font-serif);
-                    font-size: .88rem;
-                    letter-spacing: .25px;
-                    backdrop-filter: blur(4px);
-                }
-            </style>
-
-            <div class="cover-logo">
-                <!-- REPLACE SRC WITH YOUR LOGO -->
-                <img style="border-radius: 5cqw;" src="./LOGO.jpg" alt="APCN Logo" />
-            </div>
-            <div class="cover-kicker">The official programme</div>
-            <div class="cover-org">Association of Professional Chefs Nigeria</div>
-            <h1 class="cover-title">Fiesta <span>&amp;</span><br>Award Ceremony</h1>
-            <div class="cover-subtitle">Night</div>
-            <div class="cover-rule"></div>
-            
-            <div class="cover-theme">
-                Celebrating Excellence&nbsp;&nbsp;•&nbsp;&nbsp;Honouring Impact&nbsp;&nbsp;•&nbsp;&nbsp;Inspiring the Future
-            </div>
-
-            <!-- HERO IMAGE PLACEHOLDER -->
-            <div class="img-placeholder cover-image">
-                <!-- REPLACE SRC WITH YOUR EVENT HERO IMAGE -->
-                <img src="./LOGO.jpg" alt="Event Hero Image" />
-                <i class="fas fa-camera"></i>
-                <span>Event Hero Image / Gala Visual</span>
-            </div>
-
-            <div class="cover-details">
-                <span>13th December 2026</span> • <span>Nordic Hotel</span> • <span>Abuja</span>
-            </div>
-        </div>
-        <div class="cover-footer">
-            GREAT NIGERIAN CHEFS • GOOD FOOD • HEALTHY NATION
+            <img src="./r (1).jpeg" alt="APCN Fiesta & Award Ceremony Night Cover" />
         </div>
     </div>
 
@@ -702,14 +603,31 @@
                 <div style="display: flex; flex-direction: column; justify-content: center;">
                     <h3 style="font-family: var(--font-heading); color: var(--green-dark); margin-bottom: 1rem;">National Anthem</h3>
                     <p style="font-style: italic; color: var(--text-muted); line-height: 1.8;">
-                        Arise, O Compatriots, Nigeria's call obey<br>
-                        To serve our Fatherland with love and strength and faith<br>
-                        The labour of our heroes past shall never be in vain<br>
-                        To serve with heart and might one nation bound in freedom, peace and unity.<br><br>
-                        O God of creation, direct our noble cause<br>
-                        Guide our leaders right, help our youth the truth to know<br>
-                        In love and honesty to grow, and living just and true<br>
-                        Great lofty heights attain, to build a nation where peace and justice shall reign.
+                       Nigeria, We Hail Thee
+
+
+Nigeria, we hail thee,
+Our own dear native land,
+Though tribes and tongues may differ,
+In brotherhood, we stand,
+Nigerians all, are proud to serve
+Our sovereign Motherland.
+
+<BR><BR>
+Our flag shall be a symbol
+That truth and justice reign,
+In peace or battle, honour'd,
+And this we count as gain,
+To hand on to our children
+A banner without stain.
+
+<BR><BR>
+O God of all creation
+Grant this our one request,
+Help us to build a nation
+Where no man is oppressed,
+And so with peace and plenty
+Nigeria may be blessed.
                     </p>
                 </div>
             </div>
@@ -760,7 +678,268 @@
     <!-- ══════════════════════════════════════════
          PAGE 4: DISTINGUISHED GUESTS
          ══════════════════════════════════════════ -->
+   <div class="page leadership-one-page distinguished-guests">
+        <style>
+            .distinguished-guests {
+                padding: 10mm 12mm;
+                background: linear-gradient(180deg, #fbfaf6 0%, #fff 42%);
+            }
+            .distinguished-guests .page-content { align-items: center; }
+            .distinguished-guests .section-label { margin-bottom: 0.25rem; }
+            .distinguished-guests .divider { margin-bottom: 0.9rem; }
+
+            .distinguished-guests .guest-heading {
+                position: relative;
+                margin: 0 0 0.5rem;
+                font-family: var(--font-heading);
+                font-size: 2.2rem;
+                font-weight: 900;
+                line-height: 1.1;
+                color: var(--green-dark);
+                text-align: center;
+            }
+
+            .distinguished-guests .profile-card {
+                position: relative;
+                padding: 1.5mm 1mm;
+                border: 0.25mm solid #DCE2E8;
+                border-radius: 2mm;
+                background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FB 100%);
+                box-shadow: 0 0.5mm 1.5mm rgba(36, 52, 71, 0.08);
+                text-align: center;
+            }
+
+            .distinguished-guests .profile-card::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 22%;
+                right: 22%;
+                height: 0.7mm;
+                border-radius: 0 0 1mm 1mm;
+                background: linear-gradient(90deg, var(--green-dark), var(--gold));
+            }
+
+            .distinguished-guests .featured-roster .profile-card { padding: 2mm; }
+
+            .distinguished-guests .guest-heading {
+                font-family: var(--font-serif);
+            }
+
+            .distinguished-guests .featured-roster {
+                width: 118mm;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                column-gap: 12mm;
+                row-gap: 5mm;
+                margin: 0 0 5mm;
+            }
+
+            .distinguished-guests .leadership-roster {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 3mm;
+            }
+
+            .distinguished-guests .profile-card {
+                min-width: 0;
+                padding: 1.5mm 1mm;
+                border: 0.25mm solid #e8e4d9;
+                border-radius: 2mm;
+                background: rgba(255, 255, 255, 0.96);
+                box-shadow: 0 0.5mm 1.5mm rgba(27, 49, 39, 0.08);
+                text-align: center;
+            }
+
+            .distinguished-guests .profile-card::before { display: none; }
+
+            .distinguished-guests .portrait {
+                width: 100%;
+                height: 38mm;
+                aspect-ratio: auto;
+                margin: 0 0 1.2mm;
+                border: 0.3mm solid #e7e1d3;
+                border-radius: 1.5mm;
+                background: #f3f1eb;
+                overflow: hidden;
+            }
+
+            .distinguished-guests .featured-roster .portrait {
+                height: 43mm;
+                max-width: none;
+                background: transparent;
+            }
+
+            .distinguished-guests .portrait img {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                object-fit: contain !important;
+                object-position: center;
+            }
+
+            .distinguished-guests .profile-name {
+                margin: 0 0 0.7mm;
+                font-size: 6.7pt;
+                line-height: 1.15;
+                font-weight: 700;
+                color: var(--green-dark);
+            }
+
+            .distinguished-guests .profile-title {
+                display: block;
+                max-width: 34mm;
+                margin: 0 auto;
+                font-size: 5pt;
+                line-height: 1.2;
+                text-transform: none;
+                letter-spacing: 0;
+                color: #667085;
+            }
+
+            .distinguished-guests .featured-roster .profile-card { padding: 2mm; }
+            .distinguished-guests .featured-roster .profile-name { font-size: 9pt; }
+            .distinguished-guests .featured-roster .profile-title { max-width: 48mm; font-size: 6.2pt; }
+        </style>
+
+        <div class="page-content">
+           
+            <div class="divider"></div>
+
+            <BR><BR><BR><BR> 
+<div class="leadership-roster featured-roster">
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (4).jpeg" alt="President Bola Ahmed Tinubu"></div>
+                    <h4 class="profile-name">His Excellency Bola Ahmed Tinubu</h4>
+                    <span class="profile-title">President and Commander-in-Chief, Federal Republic of Nigeria</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (6).jpeg" alt="Vice President Kashim Shettima"></div>
+                    <h4 class="profile-name">His Excellency Senator Kashim Shettima</h4>
+                    <span class="profile-title">Vice President, Federal Republic of Nigeria</span>
+                </div>
+            </div>
+            <div class="leadership-roster">
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="https://www.fcta.gov.ng/wp-content/uploads/2021/09/Nyesom-Wike.jpg" alt="Ezenwo Nyesom Wike"></div>
+                    <h4 class="profile-name">Ezenwo Nyesom Wike</h4>
+                    <span class="profile-title">Honourable Minister, Federal Capital Territory</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (7).jpeg" alt="Hajiya Imaan Sulaiman Ibrahim"></div>
+                    <h4 class="profile-name">Hajiya Imaan Sulaiman Ibrahim</h4>
+                    <span class="profile-title">Honourable Minister of Women Affairs</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (9).jpeg" alt="Dr Mariya Mahmud Bunkure"></div>
+                    <h4 class="profile-name">Dr Mariya Mahmud Bunkure</h4>
+                    <span class="profile-title">Hon. Minister of State, FCT</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (11).jpeg" alt="Hannatu Musa Musawa"></div>
+                    <h4 class="profile-name">Hannatu Musa Musawa</h4>
+                    <span class="profile-title">Minister of Art, Culture and the Creative Economy</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (10).jpeg" alt="Mr Obi Asika"></div>
+                    <h4 class="profile-name">Mr. Obi Asika</h4>
+                    <span class="profile-title">Director-General, National Council for Arts and Culture</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (14).jpeg" alt="Dr Abisoye Fagade"></div>
+                    <h4 class="profile-name">Dr. Abisoye Fagade</h4>
+                    <span class="profile-title">Director-General, NIHOTOUR</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (12).jpeg" alt="Mr Charles Odii"></div>
+                    <h4 class="profile-name">Mr. Charles Odii</h4>
+                    <span class="profile-title">Director-General, SMEDAN</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (13).jpeg" alt="Olubunmi Olowookere"></div>
+                    <h4 class="profile-name">Olubunmi Olowookere</h4>
+                    <span class="profile-title">Permanent Secretary, Federal Social Development</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (15).jpeg" alt="Hon. Mrs Adedayo Benjamin Laniyi"></div>
+                    <h4 class="profile-name">Hon. Mrs Adedayo Benjamin Laniyi</h4>
+                    <span class="profile-title">Director-General, Maryam Babangida National Centre</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (17).jpeg" alt="Mrs Nenadi Anna Dogo"></div>
+                    <h4 class="profile-name">Mrs Nenadi Anna Dogo</h4>
+                    <span class="profile-title">Director of Tourism, FCT</span>
+                </div>
+                  <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./cdo (1).jpeg" alt="Hon. Mrs Adedayo Benjamin Laniyi"></div>
+                    <h4 class="profile-name">  Dr. Aliyu Ajayi Badaki</h4>
+                    <span class="profile-title"> President of the Federation of Tourism Associations of Nigeria (FTAN).</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./cdo (2).jpeg" alt="Mrs Nenadi Anna Dogo"></div>
+                    <h4 class="profile-name">Olayiwola Awakan </h4>
+                    <span class="profile-title">  Director-General of the Nigerian Tourism Development Authority (NTDA) </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         PAGE 6: NATIONAL LEADERSHIP
+         ══════════════════════════════════════════ -->
     <div class="page">
+        <div class="page-content">
+            <div class="section-label">National Executive Council</div>
+            <h2 class="section-title">National Leadership</h2>
+            <div class="divider"></div>
+            
+            <div class="grid-2" style="margin-bottom: 2rem;">
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (21).jpeg" alt="Vice President portrait"><i class="fas fa-user"></i><span>Vice President Portrait</span></div>
+                    <h4 class="profile-name">Hon Chef PAULINUS OkON .  </h4>
+                    <span class="profile-title">BOARD  CHAIRMAN </span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./r (16).jpeg" alt="Dr Chef Eric Mekwuye, National President"><i class="fas fa-user-chef"></i><span>National President Portrait</span></div>
+                    <h4 class="profile-name">Chef Eric Mekwuye</h4>
+                    <span class="profile-title">National President</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./fr (3).jpeg" alt="Chef Magij Nicodemus, National Secretary"><i class="fas fa-user"></i><span>Secretary Portrait</span></div>
+                    <h4 class="profile-name">Chef Magij Nicodemus</h4>
+                    <span class="profile-title">National Secretary</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./st (1).jpeg" alt="Chef Folasade Kudirat Olusegun, Treasurer"><i class="fas fa-user"></i><span>Treasurer Portrait</span></div>
+                    <h4 class="profile-name">Chef Folasade Kudirat Olusegun</h4>
+                    <span class="profile-title">Treasurer</span>
+                </div>
+                
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./fr (4).jpeg" alt="National Executive Council member"><i class="fas fa-user"></i><span>Exec Portrait</span></div>
+                    <h4 class="profile-name">Ngozi Obasa</h4>
+                    <span class="profile-title">Presidential Representative</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./fr (5).jpeg" alt="National Executive Council member"><i class="fas fa-user"></i><span>Exec Portrait</span></div>
+                    <h4 class="profile-name">Akintunde Adekunle</h4>
+                    <span class="profile-title">Chefshine</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- ══════════════════════════════════════════
+         PAGE 7: FCT CHAPTER LEADERSHIP
+         ══════════════════════════════════════════ -->
+    
+ <div class="page">
         <div class="page-content">
             <div class="section-label">Honouring Invited Personalities</div>
             <h2 class="section-title">Distinguished Guests & Dignitaries</h2>
@@ -795,157 +974,50 @@
             </div>
         </div>
     </div>
-
-    <!-- ══════════════════════════════════════════
-         PAGE 5: BOARD OF TRUSTEES
-         ══════════════════════════════════════════ -->
     <div class="page">
-        <div class="page-content">
-            <div class="section-label">Governance & Stewardship</div>
-            <h2 class="section-title">Board of Trustees</h2>
-            <div class="divider"></div>
+        <div class="page-content" style="gap: 0.55rem;">
+            <div class="section-label" style="margin-bottom: 0;">Our History, Mission, Journey & Achievements</div>
+            <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 0;">Association of Professional Chefs Nigeria</h2>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.75rem; margin-bottom: 0.2rem;">A national platform advancing Nigerian culinary talent and professional excellence</p>
+            <div class="divider" style="margin: 0 auto 0.3rem;"></div>
 
-            <div style="margin-bottom: 2rem; text-align: center;">
-                <div class="img-placeholder portrait" style="max-width: 250px; margin: 0 auto 1rem auto;">
-                    <img src="./fr (1).jpeg" alt="Hon Chef Paulinus Okon, Chairman of the Board of Trustees">
-                    <i class="fas fa-user-tie"></i><span>BOT Chairman Portrait</span>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; font-size: 0.72rem; line-height: 1.5; color: var(--text-muted);">
+                <div>
+                    <h3 style="font: 700 0.92rem var(--font-heading); color: var(--green-dark); margin-bottom: 0.25rem;">Our History & Mission</h3>
+                    <p>APCN was inaugurated on 13 September 2011 and officially registered with the Corporate Affairs Commission on 12 June 2012. It was established to reposition Nigerian chefs, strengthen professional standards and provide an organised voice for culinary practitioners in the hospitality and tourism industries.</p>
+                    <p style="margin-top: 0.35rem;">At the time, many hotels relied on expatriate executive chefs, while Nigerian practitioners faced gaps in recognition, technical development and professional standards. The chef's professional identity was also not widely understood. APCN set out to empower Nigerian chefs through training and retraining, promote dignity and professional pride, support the hospitality sector, celebrate Nigeria's culinary heritage and help unlock food tourism.</p>
+
+                    <h3 style="font: 700 0.92rem var(--font-heading); color: var(--green-dark); margin: 0.55rem 0 0.25rem;">The Journey Begins</h3>
+                    <p>Founder Chef Paulinus Etim Okon recognised that lasting change required education, mentorship, networking, professional awareness and international exposure. In September 2012, APCN held its first national gathering of Nigerian chefs at Jorany Hotel, Calabar—creating a space for training, interaction and a stronger national network.</p>
+                    <p style="margin-top: 0.35rem;"><strong style="color: var(--green-dark);">South Africa, 2015:</strong> APCN's first official international culinary delegation represented Nigeria at the HAAPI Festival in August 2015, showcasing indigenous cuisine and building international connections. Led by Chef Paulinus Okon, the five-member team comprised Chef Shine Adeshina, Chef Bukie Jacob, Chef Levi Orhii and Chef Innocent Akpan.</p>
                 </div>
-                <h4 class="profile-name" style="font-size: 1.4rem;">Hon Chef Paulinus Okon</h4>
-                <span class="profile-title">Chairman, Board of Trustees</span>
+
+                <div>
+                    <h3 style="font: 700 0.92rem var(--font-heading); color: var(--green-dark); margin-bottom: 0.25rem;">Aims in Action: Key Contributions</h3>
+                    <ol style="padding-left: 1.1rem;">
+                        <li><strong>Professional identity:</strong> advancing the dignity, recognition and pride of Nigerian chefs.</li>
+                        <li><strong>Professional standards:</strong> promoting recognised chef uniforms and kitchen dress standards.</li>
+                        <li><strong>Culinary education:</strong> advocating structured training, standardised learning and ongoing development.</li>
+                        <li><strong>Global exposure:</strong> connecting chefs through festivals, exchanges, training and international networks.</li>
+                        <li><strong>National unity:</strong> bringing practitioners across Nigeria's regions and backgrounds together.</li>
+                        <li><strong>Industry collaboration:</strong> engaging government, agencies and private-sector stakeholders.</li>
+                        <li><strong>Indigenous cuisine:</strong> showcasing Nigeria's dishes, ingredients and food traditions.</li>
+                        <li><strong>Youth development:</strong> encouraging emerging chefs through mentorship, training and career opportunities.</li>
+                    </ol>
+                    <p style="margin-top: 0.4rem;">APCN's work has helped build a national network and encouraged wider organisation and visibility across Nigeria's culinary sector. The Association welcomes a united culinary community working toward shared professional progress.</p>
+
+                    <h3 style="font: 700 0.92rem var(--font-heading); color: var(--green-dark); margin: 0.55rem 0 0.25rem;">Our Continuing Legacy</h3>
+                    <p>From its 2011 beginnings, APCN has grown into a platform for recognition, development, networking and international representation. Dr Eric Mekwuye, an experienced practitioner, educator and hospitality consultant, was nominated to lead the Association as National President into its next phase. APCN remains committed to stronger culinary education, higher standards, international partnerships, food tourism and opportunities for Nigerian chefs at home and abroad—guided by professionalism, unity and excellence.</p>
+                </div>
             </div>
 
-            <div class="grid-4">
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./fr (2).jpeg" alt="Board of Trustees Member 1"><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name">BOT Member 1</h4>
-                    <span class="profile-title">[Name / Title]</span>
-                </div>
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./fr (3).jpeg" alt="Board of Trustees Member 2"><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name">BOT Member 2</h4>
-                    <span class="profile-title">[Name / Title]</span>
-                </div>
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./st (1).jpeg" alt="Board of Trustees Member 3"><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name">BOT Member 3</h4>
-                    <span class="profile-title">[Name / Title]</span>
-                </div>
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./st (2).jpeg" alt="Board of Trustees Member 4"><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name">BOT Member 4</h4>
-                    <span class="profile-title">[Name / Title]</span>
-                </div>
+            <div style="margin-top: auto; padding: 0.55rem 0.7rem; background: var(--off-white); border-left: 3px solid var(--gold); border-radius: 5px; font-size: 0.66rem; line-height: 1.45; color: var(--text-muted);">
+                <strong style="color: var(--green-dark);">NATIONAL SECRETARIAT</strong> · Association of Professional Chefs Nigeria (APCN)<br>
+                C/O Hospitality Business School, 74 Olowora Street, Omole Phase 2, Berger, Lagos State, Nigeria.<br>
+                <strong style="color: var(--green-dark);">ABUJA LIAISON OFFICE</strong> · C/O Royal Cep Culinary and Hospitality Academy, NTDA Food Court, Old Federal Secretariat, Area One, Abuja.
             </div>
         </div>
     </div>
-
-    <!-- ══════════════════════════════════════════
-         PAGE 6: NATIONAL LEADERSHIP
-         ══════════════════════════════════════════ -->
-    <div class="page">
-        <div class="page-content">
-            <div class="section-label">National Executive Council</div>
-            <h2 class="section-title">National Leadership</h2>
-            <div class="divider"></div>
-
-            <div class="grid-2" style="margin-bottom: 2rem;">
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./r (16).jpeg" alt="Dr Chef Eric Mekwuye, National President"><i class="fas fa-user-chef"></i><span>National President Portrait</span></div>
-                    <h4 class="profile-name">Dr Chef Eric Mekwuye</h4>
-                    <span class="profile-title">National President</span>
-                </div>
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./r (22).jpeg" alt="Vice President portrait"><i class="fas fa-user"></i><span>Vice President Portrait</span></div>
-                    <h4 class="profile-name">Hon Chef PAULINUS OkON .  </h4>
-                    <span class="profile-title">BOARD  CHAIRMAN </span>
-                </div>
-            </div>
-
-            <div class="grid-3">
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./fr (3).jpeg" alt="Chef Magij Nicodemus, National Secretary"><i class="fas fa-user"></i><span>Secretary Portrait</span></div>
-                    <h4 class="profile-name">Chef Magij Nicodemus</h4>
-                    <span class="profile-title">National Secretary</span>
-                </div>
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./st (1).jpeg" alt="Chef Folasade Kudirat Olusegun, Treasurer"><i class="fas fa-user"></i><span>Treasurer Portrait</span></div>
-                    <h4 class="profile-name">Chef Folasade Kudirat Olusegun</h4>
-                    <span class="profile-title">Treasurer</span>
-                </div>
-                
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./fr (4).jpeg" alt="National Executive Council member"><i class="fas fa-user"></i><span>Exec Portrait</span></div>
-                    <h4 class="profile-name">Ngozi Obasa</h4>
-                    <span class="profile-title">Presidential Representative</span>
-                </div>
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./fr (5).jpeg" alt="National Executive Council member"><i class="fas fa-user"></i><span>Exec Portrait</span></div>
-                    <h4 class="profile-name">Akintunde Adekunle</h4>
-                    <span class="profile-title">Chefshine</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════
-         PAGE 7: FCT CHAPTER LEADERSHIP
-         ══════════════════════════════════════════ -->
-    <div class="page">
-        <div class="page-content">
-            <div class="section-label">Dedicated Chapter Leadership</div>
-            <h2 class="section-title">FCT Chapter Leadership</h2>
-            <div class="divider"></div>
-
-            <div style="margin-bottom: 2rem; text-align: center;">
-                <div class="img-placeholder portrait" style="max-width: 200px; margin: 0 auto 1rem auto;">
-                    <img src="./r (4).jpeg" alt="FCT Chair portrait"><i class="fas fa-user-tie"></i><span>FCT Chair Portrait</span>
-                </div>
-                <h4 class="profile-name" style="font-size: 1.2rem;">His Excellency 
-Bola Ahmed Tinubu </h4>
-                <span class="profile-title">  
-President, Commander  Chief of the Armed forces Federal Republic of Nigeria.</span>
-            </div>
-
-            <div class="grid-3">
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./r (6).jpeg" alt="FCT Vice Chairperson portrait"><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name">His Excellency; Senator Kamhim Shettima, </h4>
-                    <span class="profile-title"> 
-Vice president of Federal Republic of Nigeria. </span>
-                </div>
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./r (8).jpeg" alt="FCT Secretary portrait"><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name"> Ezenwo Nyesom Wike </h4>
-                    <span class="profile-title"> 
-Honourable Minister. Federal Capital Territory.</span>
-                </div>
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./r (7).jpeg" alt="FCT Treasurer portrait"><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name"> Hajiya Imaan Sulaiman Ibrahim.</h4>
-                    <span class="profile-title">
-Honourable Minister of Women Affairs. </span>
-                </div>
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./r (9).jpeg" alt="FCT Public Relations portrait"><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name">Dr Mariya Mahmud Bunkure. </h4>
-                    <span class="profile-title">
-Hon Minister of State FCT. </span>
-                </div>
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./r (11).jpeg" alt="FCT Officer portrait"><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name">Hannatu Musa Musawa</h4>
-                    <span class="profile-title">Honourable Minister of Art, Culture and The Creative Economy</span>
-                </div>
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img src="./r (10).jpeg" alt="FCT Officer portrait"><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name">Mr. OBI ASIKA </h4>
-                    <span class="profile-title">
-Director General National Council For Art & Culture. </span>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- ══════════════════════════════════════════
          PAGE 8: FIESTA PLANNING COMMITTEE
          ══════════════════════════════════════════ -->
@@ -955,25 +1027,97 @@ Director General National Council For Art & Culture. </span>
             <h2 class="section-title">Fiesta Planning Committee</h2>
             <div class="divider"></div>
 
-            <div style="margin-bottom: 2rem; text-align: center;">
-                <div class="img-placeholder portrait" style="max-width: 200px; margin: 0 auto 1rem auto;">
-                    <img alt="Committee Chair portrait" data-image-slot>
-                    <i class="fas fa-user-tie"></i><span>Committee Chair Portrait</span>
+            <div class="grid-3">
+                 <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./fr (1).jpeg" alt="Committee Member 4 portrait"><i class="fas fa-user"></i><span>Add Member 4 Photo</span></div>
+                    <h4 class="profile-name">Chef Folashade  </h4>
+                    <span class="profile-title">Chair Person </span>
                 </div>
-                <h4 class="profile-name" style="font-size: 1.2rem;">[Name]</h4>
-                <span class="profile-title">Committee Chair</span>
-            </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./rf (1).jpeg" alt="Committee Chair portrait"><i class="fas fa-user-tie"></i><span>Add Committee Chair Photo</span></div>
+                    <h4 class="profile-name">Chef Ntanta</h4>
+                    <span class="profile-title">Presidential Representative FCT</span>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="/vd (2).jpeg" alt="Committee Member 1 portrait"><i class="fas fa-user"></i><span>Add Member 1 Photo</span></div>
+                    <h4 class="profile-name">Chef Mimi </h4>
+                    <span class="profile-title">  FCT CHAPTER Secretary </span>
+                </div>
 
-            <div class="grid-2">
-                <div class="profile-card">
-                    <div class="img-placeholder portrait"><img alt="Committee member 1 portrait" data-image-slot><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name">[Name]</h4>
-                    <span class="profile-title">Member 1 / Portfolio</span>
+                 <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./ksq.jpeg" alt="Committee Member 2 portrait"><i class="fas fa-user"></i><span>Add Member 2 Photo</span></div>
+                    <h4 class="profile-name">RUTH IMAOBONG IBRAHIM 
+( CHEF RUDDY) </h4>
                 </div>
                 <div class="profile-card">
-                    <div class="img-placeholder portrait"><img alt="Committee member 2 portrait" data-image-slot><i class="fas fa-user"></i><span>Portrait</span></div>
-                    <h4 class="profile-name">[Name]</h4>
-                    <span class="profile-title">Member 2 / Portfolio</span>
+                    <div class="img-placeholder portrait"><img src="./vr (1).jpeg" alt="Committee member portrait"><i class="fas fa-user"></i><span>Committee Member</span></div>
+                <h4 class="profile-name"> Chef Turaki</h4>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./vd (4).jpeg" alt="Committee Member 2 portrait"><i class="fas fa-user"></i><span>Add Member 2 Photo</span></div>
+                    <h4 class="profile-name"> Chef Oliver</h4>
+                    
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./vd (1).jpeg" alt="Committee Member 3 portrait"><i class="fas fa-user"></i><span>Add Member 3 Photo</span></div>
+                    <h4 class="profile-name">OKPARA ONYINYECHI</h4>
+                   
+                </div>
+               
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./rf (6).jpeg" alt="Committee Member 5 portrait"><i class="fas fa-user"></i><span>Add Member 5 Photo</span></div>
+                    <h4 class="profile-name">Chef Pat Lawani </h4>
+                    
+                </div>
+                
+               
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./rf (8).jpeg" alt="Committee Member 4 portrait"><i class="fas fa-user"></i><span>Add Member 4 Photo</span></div>
+                    <h4 class="profile-name">OGUGUA GOODNESS EJIOFOR (CHEF GOODY)  </h4>
+                    
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./rf (9).jpeg" alt="Committee Chair portrait"><i class="fas fa-user-tie"></i><span>Add Committee Chair Photo</span></div>
+                    <h4 class="profile-name"> Chef Chris obum Ekweozor.</h4>
+                    
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="/rf (19).jpeg" alt="Committee Member 1 portrait"><i class="fas fa-user"></i><span>Add Member 1 Photo</span></div>
+                    <h4 class="profile-name">Chef Bukky Orimolade Roseline (Chef B) </h4>
+                   
+                </div>
+               
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./rf (18).jpeg" alt="Committee Member 2 portrait"><i class="fas fa-user"></i><span>Add Member 2 Photo</span></div>
+                    <h4 class="profile-name"> Roseline Chioma Uwaeze (Chef CrystalRose)</h4>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./vr (2).jpeg" alt="Committee member portrait"><i class="fas fa-user"></i><span>Committee Member</span></div>
+               <h4 class="profile-name"> FRANCA UFUOMA EKUGBE ( CHEF UFOSKI )</h4>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./md (4).jpeg" alt="Committee member portrait"><i class="fas fa-user"></i><span>Committee Member</span></div>
+                <h4 class="profile-name"> Chef Lucky Orukpe</h4>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./vr (4).jpeg" alt="Committee member portrait"><i class="fas fa-user"></i><span>Committee Member</span></div>
+                <h4 class="profile-name">Chef Ango  Jonathan Obadiah </h4>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./md (1).jpeg" alt="Committee member portrait"><i class="fas fa-user"></i><span>Committee Member</span></div>
+               <h4 class="profile-name"> Chef Billion</h4>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./md (2).jpeg" alt="Committee member portrait"><i class="fas fa-user"></i><span>Committee Member</span></div>
+                <h4 class="profile-name"> Chef Vincent</h4>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./bxs (2).jpeg" alt="Committee member portrait"><i class="fas fa-user"></i><span>Committee Member</span></div>
+                <h4 class="profile-name"> Chef Nissih Agishi Olabe</h4>
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder portrait"><img src="./md (3).jpeg" alt="Committee member portrait"><i class="fas fa-user"></i><span>Committee Member</span></div>
+                <h4 class="profile-name">Chef Joan </h4>
                 </div>
             </div>
         </div>
@@ -984,93 +1128,106 @@ Director General National Council For Art & Culture. </span>
          ══════════════════════════════════════════ -->
     <div class="page">
         <div class="page-content">
-            <div class="section-label">A Milestone in Professional Engagement</div>
-            <h2 class="section-title">APCN First Annual Summit</h2>
+            <div class="section-label">Celebrating Our Milestones</div>
+            <h2 class="section-title">APCN Past Events</h2>
             <div class="divider"></div>
 
-            <!-- SUMMIT HERO IMAGE -->
-            <div class="img-placeholder hero-image">
-                <img src="./D8.png" alt="APCN First Annual Summit hero photograph">
-                <i class="fas fa-users"></i><span>Summit Hero Photograph (Wide Event Image)</span>
+            <!-- PAST EVENTS HERO IMAGE -->
+            <div class="img-placeholder hero-image" style="height: 320px;">
+                <img src="./D9.png" alt="Highlights from past APCN events">
+                <i class="fas fa-users"></i><span>Past Events</span>
             </div>
 
             <div class="message-box" style="font-style: normal; font-family: var(--font-body); font-size: 0.95rem;">
-                <p>[Editorial write-up: purpose, speakers, conversations, outcomes and significance.]</p>
+                <p>Celebrating the people, moments, and achievements that continue to shape Nigeria’s culinary profession and inspire the next generation of chefs.</p>
             </div>
-
-            <div class="grid-2" style="margin-top: 1.5rem;">
-                <div>
-                    <div class="img-placeholder wide-img"><img alt="Summit photo 2" data-image-slot><i class="fas fa-camera"></i><span>Summit Photo 2</span></div>
-                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">Caption</p>
-                </div>
-                <div>
-                    <div class="img-placeholder wide-img"><img alt="Summit photo 3" data-image-slot><i class="fas fa-camera"></i><span>Summit Photo 3</span></div>
-                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">Caption</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════
-         PAGE 10: SUMMIT HIGHLIGHTS & OUTCOMES
-         ══════════════════════════════════════════ -->
-    <div class="page">
-        <div class="page-content">
-            <div class="section-label">Key Moments, Conversations & Takeaways</div>
-            <h2 class="section-title">Summit Highlights & Outcomes</h2>
-            <div class="divider"></div>
 
             <div class="grid-2" style="margin-bottom: 1.5rem;">
                 <div>
-                    <div class="img-placeholder square-img"><img alt="Summit highlight image 1" data-image-slot><i class="fas fa-camera"></i><span>Summit Image 1</span></div>
-                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">Photo / Caption</p>
+                    <div class="img-placeholder square-img"><img src="./fj (1).jpeg" alt="Past event highlight image 1"><i class="fas fa-camera"></i><span>Past Event Image 1</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
                 </div>
                 <div>
-                    <div class="img-placeholder square-img"><img alt="Summit highlight image 2" data-image-slot><i class="fas fa-camera"></i><span>Summit Image 2</span></div>
-                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">Photo / Caption</p>
+                    <div class="img-placeholder square-img"><img src="./fj (2).jpeg" alt="Past event highlight image 2"><i class="fas fa-camera"></i><span>Past Event Image 2</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
                 </div>
                 <div>
-                    <div class="img-placeholder square-img"><img alt="Summit highlight image 3" data-image-slot><i class="fas fa-camera"></i><span>Summit Image 3</span></div>
-                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">Photo / Caption</p>
+                    <div class="img-placeholder square-img"><img src="./fj (3).jpeg" alt="Past event highlight image 3"><i class="fas fa-camera"></i><span>Past Event Image 3</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
                 </div>
                 <div>
-                    <div class="img-placeholder square-img"><img alt="Summit highlight image 4" data-image-slot><i class="fas fa-camera"></i><span>Summit Image 4</span></div>
-                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">Photo / Caption</p>
+                    <div class="img-placeholder square-img"><img src="./fj (4).jpeg" alt="Past event highlight image 4"><i class="fas fa-camera"></i><span>Past Event Image 4</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
+                </div>
+                <div>
+                    <div class="img-placeholder square-img"><img src="./fj (5).jpeg" alt="Past event highlight image 5"><i class="fas fa-camera"></i><span>Past Event Image 5</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
+                </div>
+                <div>
+                    <div class="img-placeholder square-img"><img src="./fj (6).jpeg" alt="Past event highlight image 6"><i class="fas fa-camera"></i><span>Past Event Image 6</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
                 </div>
             </div>
-
-            <div style="background: var(--green-light); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--green);">
-                <h4 style="font-family: var(--font-heading); color: var(--green-dark); margin-bottom: 0.5rem;">Outcomes</h4>
-                <p style="font-size: 0.9rem; color: var(--text-muted);">[Highlights, resolutions, partnerships, commitments or next steps.]</p>
+            
             </div>
         </div>
     </div>
+
+    
 
     <!-- ══════════════════════════════════════════
          PAGE 11: APCN AT WAFFEST 2026
          ══════════════════════════════════════════ -->
     <div class="page">
         <div class="page-content">
-            <div class="section-label">The Gambia • Nigeria on the International Stage</div>
-            <h2 class="section-title">APCN at WAFFEST 2026</h2>
+            <div class="section-label">Nigeria • Host of WAFFEST 2027</div>
+            <h2 class="section-title">Nigeria Is Ready to Host WAFFEST 2027!</h2>
             <div class="divider"></div>
 
-            <!-- WAFFEST HERO IMAGE -->
+          
+            <!-- WAFFEST 2027 HOSTING ANNOUNCEMENT IMAGE -->
             <div class="img-placeholder hero-image">
-                <i class="fas fa-plane"></i><span>WAFFEST Hero Photo (Delegation / Event)</span>
+                <img src="./dsa.jpeg" alt="Nigeria preparing to host WAFFEST 2027" data-image-slot style="object-fit: contain;">
+                <i class="fas fa-plane"></i><span>WAFFEST 2027 Host Photo</span>
             </div>
 
             <div class="split-layout">
                 <div class="text-content">
-                    <h3>The Journey</h3>
-                    <p>[Participation, delegation, representation, courtesy visits and experiences.]</p>
+                    <h3>The Stage Is Set</h3>
+                    <p>The excitement is building as Nigeria looks forward to hosting the West Africa Food Festival, WAFFEST 2027, under the theme “Wazobia.”
+
+We anticipate an unforgettable celebration of food, culture, culinary excellence and the rich diversity of West Africa. Our vision is to bring all 36 states and the Federal Capital Territory together, creating a platform that showcases the best of Nigeria to Africa and the world.
+
+We invite brands, government agencies, private institutions, corporate organisations and stakeholders across the food, hospitality and tourism industries to be part of this remarkable journey.
+
+Nigeria is ready. The stage is set. WAFFEST 2027 promises to be an experience to remember. Let’s make it happen together.</p>
                 </div>
                 <div>
-                    <div class="img-placeholder wide-img"><i class="fas fa-camera"></i><span>High Commission Visit</span></div>
-                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">Caption</p>
+                    <div class="img-placeholder wide-img"><img src="./rg (10).jpeg" alt="WAFFEST partners and stakeholders" data-image-slot><i class="fas fa-camera"></i><span>Partners and Stakeholders</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
                     
-                    <div class="img-placeholder wide-img" style="margin-top: 1rem;"><i class="fas fa-camera"></i><span>Courtesy Visit</span></div>
-                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">Caption</p>
+                    <div class="img-placeholder wide-img" style="margin-top: 1rem;"><img src="./rg (4).jpeg" alt="West African food and culture celebration" data-image-slot><i class="fas fa-camera"></i><span>Food and Culture</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
+                </div>
+            </div>
+
+            <!-- WAFFEST 2027: additional festival and host-country photos -->
+            <div class="grid-2" style="margin-top: 1.5rem;">
+                <div>
+                    <div class="img-placeholder square-img"><img src="./rg (7).jpeg" alt="WAFFEST food celebration" data-image-slot><i class="fas fa-camera"></i><span>Food Celebration</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
+                </div>
+                <div>
+                    <div class="img-placeholder square-img"><img src="./rg (6).jpeg" alt="West African culinary excellence" data-image-slot><i class="fas fa-camera"></i><span>Culinary Excellence</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
+                </div>
+                <div>
+                    <div class="img-placeholder square-img"><img src="./qw (7).jpeg" alt="Nigeria's cultural diversity" data-image-slot><i class="fas fa-camera"></i><span>Culture and Diversity</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
+                </div>
+                <div>
+                    <div class="img-placeholder square-img"><img src="./qw (6).jpeg" alt="WAFFEST 2027 celebration" data-image-slot><i class="fas fa-camera"></i><span>WAFFEST 2027</span></div>
+                    <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); font-style: italic;"></p>
                 </div>
             </div>
         </div>
@@ -1087,30 +1244,47 @@ Director General National Council For Art & Culture. </span>
 
             <div class="grid-3" style="margin-bottom: 2rem;">
                 <div class="profile-card">
-                    <div class="img-placeholder square-img"><i class="fas fa-medal" style="color: var(--gold);"></i><span>Medal / Recipient</span></div>
-                    <h4 class="profile-name">Barbecue & Grills</h4>
-                    <span class="profile-title">[Insert award details]</span>
+                    <div class="img-placeholder square-img"><img src="./qw (5).jpeg" alt="Barbecue and grills award" data-image-slot><i class="fas fa-medal" style="color: var(--gold);"></i><span>Medal / Recipient</span></div>
+                    
                 </div>
                 <div class="profile-card">
-                    <div class="img-placeholder square-img"><i class="fas fa-medal" style="color: var(--gold);"></i><span>Medal / Recipient</span></div>
-                    <h4 class="profile-name">Bread Making</h4>
-                    <span class="profile-title">[Insert award details]</span>
+                    <div class="img-placeholder square-img"><img src="./qw (4).jpeg" alt="Bread making award" data-image-slot><i class="fas fa-medal" style="color: var(--gold);"></i><span>Medal / Recipient</span></div>
+                 
                 </div>
                 <div class="profile-card">
-                    <div class="img-placeholder square-img"><i class="fas fa-trophy" style="color: var(--gold);"></i><span>Award / Recipient</span></div>
-                    <h4 class="profile-name">Chef of the Year</h4>
-                    <span class="profile-title">[Insert award details]</span>
+                    <div class="img-placeholder square-img"><img src="./qw (3).jpeg" alt="Chef of the Year award" data-image-slot><i class="fas fa-trophy" style="color: var(--gold);"></i><span>Award / Recipient</span></div>
+                 
                 </div>
             </div>
 
             <!-- GROUP PHOTO -->
             <div class="img-placeholder wide-img">
+                <img src="qw (2).jpeg" alt="APCN WAFFEST delegation group" data-image-slot>
                 <i class="fas fa-users"></i><span>Delegation Group Photo</span>
             </div>
             
+            <div class="grid-3" style="margin-bottom: 2rem;">
+                <div class="profile-card">
+                    <div class="img-placeholder square-img"><img src="./ew (1).jpeg " alt="Barbecue and grills award" data-image-slot><i class="fas fa-medal" style="color: var(--gold);"></i><span>Medal / Recipient</span></div>
+                    
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder square-img"><img src="./ew (5).jpeg " alt="Bread making award" data-image-slot><i class="fas fa-medal" style="color: var(--gold);"></i><span>Medal / Recipient</span></div>
+                  
+                </div>
+                <div class="profile-card">
+                    <div class="img-placeholder square-img"><img src="./ew (3).jpeg" alt="Chef of the Year award" data-image-slot><i class="fas fa-trophy" style="color: var(--gold);"></i><span>Award / Recipient</span></div>
+                  
+                </div>
+            </div>
+
             <div style="background: var(--off-white); padding: 1rem; border-radius: 8px; text-align: center; margin-top: 1rem;">
                 <h4 style="font-family: var(--font-heading); color: var(--green-dark); margin-bottom: 0.3rem;">Impact</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted);">[International visibility, exchange and Nigeria-Gambia culinary relations.]</p>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Among the participating countries, Nigeria stood out with the best display! From our colourful presentation to the rich flavours and uniqueness of our indigenous dishes, we proudly showcased the beauty of Nigerian cuisine and the exceptional talent of our chefs.
+
+It was more than a food display; it was a statement of our cultural identity, culinary excellence, and the richness of our heritage.
+
+The Association of Professional Chefs Nigeria (APCN) continues to fly the Nigerian flag high, showcasing our food, our talent, and our nation to the world. </p>
             </div>
         </div>
     </div>
@@ -1126,7 +1300,7 @@ Director General National Council For Art & Culture. </span>
 
             <div class="message-box" style="margin-top: 0;">
                 <h3 style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem; font-style: normal;">Our Vision</h3>
-                <p>[Vision statement introducing APCN's priorities for the coming year.]</p>
+                <p>To advance Nigeria’s culinary, hospitality, food, and tourism industries by championing structured culinary training, professional development, and standardised learning; fostering international festivals, exchange programmes, and networking; and preparing the next generation of Nigerian chefs through mentorship, competitions, and career development opportunities.</p>
             </div>
 
             <div class="grid-2" style="margin-top: 2rem;">
@@ -1181,36 +1355,7 @@ Director General National Council For Art & Culture. </span>
          ══════════════════════════════════════════ -->
     <div class="page">
         <div class="page-content">
-            <div class="section-label">Proposed Roadmap • For Review and Approval</div>
-            <h2 class="section-title">2027 Execution Plan</h2>
-            <div class="divider"></div>
-
-            <div class="img-placeholder" style="height: 140px; margin-bottom: 1.5rem;">
-                <i class="fas fa-image"></i><span>2027 Execution Plan Visual</span>
-            </div>
-
-            <div class="roadmap-grid">
-                <div class="roadmap-card">
-                    <div class="roadmap-circle">Q1</div>
-                    <h4>Foundation</h4>
-                    <p>Planning, membership, stakeholder outreach</p>
-                </div>
-                <div class="roadmap-card">
-                    <div class="roadmap-circle">Q2</div>
-                    <h4>Development</h4>
-                    <p>Training, partnerships, chapter programmes</p>
-                </div>
-                <div class="roadmap-card">
-                    <div class="roadmap-circle">Q3</div>
-                    <h4>Visibility</h4>
-                    <p>National events, competitions, promotion</p>
-                </div>
-                <div class="roadmap-card">
-                    <div class="roadmap-circle">Q4</div>
-                    <h4>Delivery & Review</h4>
-                    <p>Major activities, impact review, next-year planning</p>
-                </div>
-            </div>
+            <img src="./rf (7).jpeg" alt="2027 Execution Plan" style="display: block; width: 100%; height: auto;">
         </div>
     </div>
 
@@ -1223,31 +1368,24 @@ Director General National Council For Art & Culture. </span>
             <h2 class="section-title">WAFFEST Nigeria 2027</h2>
             <div class="divider"></div>
 
-            <div class="img-placeholder hero-image">
-                <i class="fas fa-flag"></i><span>WAFFEST Nigeria Hero Visual (Host-City / Event Concept)</span>
-            </div>
+            <img src="./dsa.jpeg" alt="WAFFEST Nigeria 2027" style="display: block; width: 100%; height: auto; border-radius: 12px; margin-top: 1.5rem;">
 
-            <div class="grid-2" style="margin-top: 1.5rem;">
-                <div class="text-content">
-                    <h3>Hosting Vision</h3>
-                    <p>Position Nigeria as a vibrant culinary destination.</p>
+            <div style="max-width: 760px; margin: 1.5rem auto 0; text-align: center;">
+                <div>
+                    <div>
+                        <h3 style="margin: 0 0 1rem; color: var(--green-dark); font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.2;">The Giant is Ready </h3>
+                        <p style="margin: 0 0 1rem; color: var(--green-dark); font-size: 1rem; font-weight: 800; letter-spacing: 0.035em;">Nigeria is set to host WAFFEST 2027!</p>
+                        <p style="margin: 0 0 1rem; color: var(--text-muted); line-height: 1.8;">The excitement is building as Nigeria looks forward to hosting the West Africa Food Festival, WAFFEST 2027, under the theme <strong style="color: var(--green-dark);">Wazobia</strong>.</p>
+                        <p style="margin: 0 0 1rem; color: var(--text-muted); line-height: 1.8;">We anticipate an unforgettable celebration of food, culture, culinary excellence and the rich diversity of West Africa. Our vision is to bring all 36 states and the Federal Capital Territory together, creating a platform that showcases the best of Nigeria to Africa and the world.</p>
+                        <p style="margin: 0 0 1rem; color: var(--text-muted); line-height: 1.8;">We invite brands, government agencies, private institutions, corporate organisations and stakeholders across the food, hospitality and tourism industries to be part of this remarkable journey.</p>
+                        <p style="margin: 0; padding-top: 1rem; border-top: 1px solid rgba(24, 74, 54, 0.12); color: var(--green-dark); font-weight: 700; line-height: 1.7;">Nigeria is ready. The stage is set. WAFFEST 2027 promises to be an experience to remember.<br><span style="color: #806127;">Let’s make it happen together.</span></p>
+                    </div>
                 </div>
-                <div class="text-content">
-                    <h3>APCN Role</h3>
-                    <p>Coordination, chef mobilisation and professional representation.</p>
-                </div>
-                <div class="text-content">
-                    <h3>Partnerships</h3>
-                    <p>Government, tourism, industry and international stakeholders.</p>
-                </div>
-                <div class="text-content">
-                    <h3>Preparation</h3>
-                    <p>Planning, logistics, sponsorship and programme development.</p>
-                </div>
+               
             </div>
 
             <div style="background: var(--green-light); padding: 1rem; border-radius: 8px; text-align: center; margin-top: 1.5rem;">
-                <h4 style="font-family: var(--font-heading); color: var(--green-dark); margin-bottom: 0.3rem;">Expected Impact</h4>
+                <h4 style="font-family: var(--font-heading); color: var(--green-dark); margin-bottom: 0.3rem;">#WAFFESTNAIJA2027</h4>
                 <p style="font-size: 0.9rem; color: var(--text-muted);">Culinary tourism, visibility, skills exchange and national pride.</p>
             </div>
         </div>
@@ -1256,37 +1394,27 @@ Director General National Council For Art & Culture. </span>
     <!-- ══════════════════════════════════════════
          PAGE 16: WITH APPRECIATION
          ══════════════════════════════════════════ -->
-    <div class="page">
+    <div class="page"
         <div class="page-content">
-            <div class="section-label">Thank You to Those Who Made This Celebration Possible</div>
-            <h2 class="section-title">With Appreciation</h2>
-            <div class="divider"></div>
-
-            <div class="img-placeholder" style="height: 140px; margin-bottom: 1.5rem;">
-                <i class="fas fa-image"></i><span>APCN Members, Volunteers or Celebration Photo</span>
+            <div style="text-align: center; margin: 0 auto 2rem; max-width: 620px;">
+                <span style="display: inline-block; margin-bottom: 0.6rem; color: var(--green-dark); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;"></span
+                <h2 class="section-title" style="margin-bottom: 0.5rem;">Sponsors &amp; Partners</h2>
+                <div class="divider" style="margin: 0.8rem auto 1rem;"></div>
+                <p style="margin: 0; color: var(--text-muted); line-height: 1.7;">Celebrating the organisations whose support helps bring Nigeria’s culinary community together.</p>
             </div>
 
-            <h4 style="font-family: var(--font-heading); color: var(--green-dark); margin-bottom: 1rem;">Sponsors & Partners</h4>
-            <div class="sponsor-wall">
-                <div class="sponsor-logo">Sponsor 1</div>
-                <div class="sponsor-logo">Sponsor 2</div>
-                <div class="sponsor-logo">Sponsor 3</div>
-                <div class="sponsor-logo">Sponsor 4</div>
-                <div class="sponsor-logo">Sponsor 5</div>
-                <div class="sponsor-logo">Sponsor 6</div>
-                <div class="sponsor-logo">Sponsor 7</div>
-                <div class="sponsor-logo">Sponsor 8</div>
+            <div class="sponsor-wall" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 1.1rem; max-width: 920px; margin: 0 auto;">
+                           <div class="sponsor-logo" style="position: relative; min-height: 150px; padding: 1.4rem 1rem 1.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; overflow: hidden; border: 1px solid rgba(24, 74, 54, 0.1); border-radius: 16px; background: linear-gradient(145deg, #fff 0%, #f8faf6 100%); box-shadow: 0 8px 24px rgba(20, 54, 40, 0.07);"><img src="./sl (2).jpeg" alt="Sponsor 5 logo" style="width: 100%; max-width: 170px; height: 66px; object-fit: contain;"><span style="color: var(--green-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;"> Nordic Hotel </span></div>
+                <div class="sponsor-logo" style="position: relative; min-height: 150px; padding: 1.4rem 1rem 1.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; overflow: hidden; border: 1px solid rgba(24, 74, 54, 0.1); border-radius: 16px; background: linear-gradient(145deg, #fff 0%, #f8faf6 100%); box-shadow: 0 8px 24px rgba(20, 54, 40, 0.07);"><img src="./LOGO.jpg" alt="Sponsor 2 logo" style="width: 100%; max-width: 170px; height: 66px; object-fit: contain;"><span style="color: var(--green-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Association of Professional Chefs Nigeria </span></div>
+                <div class="sponsor-logo" style="position: relative; min-height: 150px; padding: 1.4rem 1rem 1.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; overflow: hidden; border: 1px solid rgba(24, 74, 54, 0.1); border-radius: 16px; background: linear-gradient(145deg, #fff 0%, #f8faf6 100%); box-shadow: 0 8px 24px rgba(20, 54, 40, 0.07);"><img src="./fj (8).jpeg" alt="Sponsor 2 logo" style="width: 100%; max-width: 170px; height: 66px; object-fit: contain;"><span style="color: var(--green-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Masterminds</span></div>
+                <div class="sponsor-logo" style="position: relative; min-height: 150px; padding: 1.4rem 1rem 1.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; overflow: hidden; border: 1px solid rgba(24, 74, 54, 0.1); border-radius: 16px; background: linear-gradient(145deg, #fff 0%, #f8faf6 100%); box-shadow: 0 8px 24px rgba(20, 54, 40, 0.07);"><img src="./bxs (3).jpeg" alt="Sponsor 3 logo" style="width: 100%; max-width: 170px; height: 66px; object-fit: contain;"><span style="color: var(--green-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Obudu Place </span></div>
+                               <div class="sponsor-logo" style="position: relative; min-height: 150px; padding: 1.4rem 1rem 1.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; overflow: hidden; border: 1px solid rgba(24, 74, 54, 0.1); border-radius: 16px; background: linear-gradient(145deg, #fff 0%, #f8faf6 100%); box-shadow: 0 8px 24px rgba(20, 54, 40, 0.07);"><img src="./bxs (1).jpeg" alt="Sponsor 2 logo" style="width: 100%; max-width: 170px; height: 66px; object-fit: contain;"><span style="color: var(--green-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Doplhine Cook </span></div>
+                <div class="sponsor-logo" style="position: relative; min-height: 150px; padding: 1.4rem 1rem 1.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; overflow: hidden; border: 1px solid rgba(24, 74, 54, 0.1); border-radius: 16px; background: linear-gradient(145deg, #fff 0%, #f8faf6 100%); box-shadow: 0 8px 24px rgba(20, 54, 40, 0.07);"><img src="./fj (9).jpeg" alt="Sponsor 3 logo" style="width: 100%; max-width: 170px; height: 66px; object-fit: contain;"><span style="color: var(--green-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Ruddys </span></div>
+                <div class="sponsor-logo" style="position: relative; min-height: 150px; padding: 1.4rem 1rem 1.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; overflow: hidden; border: 1px solid rgba(24, 74, 54, 0.1); border-radius: 16px; background: linear-gradient(145deg, #fff 0%, #f8faf6 100%); box-shadow: 0 8px 24px rgba(20, 54, 40, 0.07);"><img src="./fj (7).jpeg" alt="Sponsor 4 logo" style="width: 100%; max-width: 170px; height: 66px; object-fit: contain;"><span style="color: var(--green-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">New & Bricks </span></div>
+
+                <div class="sponsor-logo" style="position: relative; min-height: 150px; padding: 1.4rem 1rem 1.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; overflow: hidden; border: 1px solid rgba(24, 74, 54, 0.1); border-radius: 16px; background: linear-gradient(145deg, #fff 0%, #f8faf6 100%); box-shadow: 0 8px 24px rgba(20, 54, 40, 0.07);"><img src="./sl (1).jpeg" alt="Sponsor 6 logo" style="width: 96px; height: 96px; box-sizing: border-box; padding: 8px; object-fit: contain; border: 1px solid rgba(24, 74, 54, 0.12); border-radius: 50%; background: #fff; box-shadow: 0 4px 14px rgba(20, 54, 40, 0.1);"><span style="color: var(--green-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Dine & Pack</span></div>
             </div>
 
-            <div class="message-box" style="margin-top: 2rem; font-family: var(--font-body); font-size: 0.95rem;">
-                <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 800; margin-bottom: 0.5rem; font-style: normal;">Members & Volunteers</h3>
-                <p>[Appreciation of APCN members, volunteers and committee teams.]</p>
-            </div>
-
-            <div style="text-align: center; margin-top: 1.5rem;">
-                <h4 style="font-family: var(--font-heading); color: var(--green-dark); margin-bottom: 0.3rem;">Leadership Message</h4>
-                <p style="font-size: 0.9rem; color: var(--text-muted); font-style: italic;">[Closing appreciation from APCN leadership.]</p>
-            </div>
         </div>
     </div>
 
@@ -1299,54 +1427,46 @@ Director General National Council For Art & Culture. </span>
             <h2 class="section-title">APCN • Our Culinary Community</h2>
             <div class="divider"></div>
 
-            <div class="img-placeholder hero-image">
-                <i class="fas fa-users"></i><span>Culinary / Community Image</span>
+            <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.9fr); gap: 1.25rem; margin-top: 1.6rem; align-items: stretch;">
+                <div style="min-height: 350px; padding: 1rem; overflow: hidden; border: 1px solid rgba(24,74,54,0.12); border-radius: 26px; background: linear-gradient(145deg, #fff 0%, #f2f5ee 100%); box-shadow: 0 18px 44px rgba(20,54,40,0.13);">
+                    <div style="height: 100%; min-height: 318px; display: grid; place-items: center; overflow: hidden; border-radius: 18px; background: radial-gradient(circle at 50% 45%, #fff 0%, #f4f6f0 70%, #e8eee6 100%);">
+                        <img class="hero-image" src="./LOGO.jpg" alt="APCN culinary community" style="display: block; width: 100%; height: 100%; min-height: 318px; object-fit: contain;">
+                    </div>
+                </div>
+                <div style="min-height: 350px; padding: clamp(1.35rem, 3vw, 2rem); display: flex; flex-direction: column; justify-content: center; border: 1px solid rgba(255,255,255,0.12); border-radius: 26px; background: linear-gradient(145deg, #173f30 0%, #0c2d22 100%); color: #fff; box-shadow: 0 18px 44px rgba(12,45,34,0.2);">
+                    <div style="margin-bottom: 1.25rem;">
+                        <span style="display: inline-block; margin-bottom: 0.65rem; color: #e5c27b; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;">Stay in the know</span>
+                        <h4 style="font-family: var(--font-heading); color: #fff; margin: 0 0 0.5rem; font-size: clamp(1.45rem, 2.5vw, 1.9rem); line-height: 1.15;">Connect with APCN</h4>
+                        <p style="margin: 0; color: rgba(255,255,255,0.72); font-size: 0.88rem; line-height: 1.6;">Follow our community, find us online, or get in touch.</p>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 0.6rem;">
+                        <a href="https://www.apcn.org.ng" style="display: flex; align-items: center; gap: 0.65rem; min-height: 42px; padding: 0.65rem 0.75rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 11px; background: rgba(255,255,255,0.07); color: #fff; text-decoration: none; font-size: 0.8rem; overflow-wrap: anywhere;"><i class="fas fa-globe" style="color: #e5c27b; width: 18px; text-align: center;"></i> www.apcn.org.ng</a>
+                        <a href="mailto:info@apcn.org.ng" style="display: flex; align-items: center; gap: 0.65rem; min-height: 42px; padding: 0.65rem 0.75rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 11px; background: rgba(255,255,255,0.07); color: #fff; text-decoration: none; font-size: 0.8rem; overflow-wrap: anywhere;"><i class="fas fa-envelope" style="color: #e5c27b; width: 18px; text-align: center;"></i> info@apcn.org.ng</a>
+                        <a href="tel:+2349079599985" style="display: flex; align-items: center; gap: 0.65rem; min-height: 42px; padding: 0.65rem 0.75rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 11px; background: rgba(255,255,255,0.07); color: #fff; text-decoration: none; font-size: 0.8rem;"><i class="fas fa-phone" style="color: #e5c27b; width: 18px; text-align: center;"></i> +234 907 959 9985</a>
+                        <a href="https://wa.me/2349079599985" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 0.65rem; min-height: 42px; padding: 0.65rem 0.75rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 11px; background: rgba(255,255,255,0.07); color: #fff; text-decoration: none; font-size: 0.8rem;"><i class="fab fa-whatsapp" style="color: #e5c27b; width: 18px; text-align: center;"></i> WhatsApp: +234 907 959 9985</a>
+                        <a href="https://www.instagram.com/apcn_national?knvt=YTRrYTV0ODM4ZDlr" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 0.65rem; min-height: 42px; padding: 0.65rem 0.75rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 11px; background: rgba(255,255,255,0.07); color: #fff; text-decoration: none; font-size: 0.8rem; overflow-wrap: anywhere;"><i class="fab fa-instagram" style="color: #e5c27b; width: 18px; text-align: center;"></i> @apcn_national</a>
+                        <a href="https://www.instagram.com/apcn_abujachapter?utm_source=qr&amp;jplx=dm52MDJxNTM3Ym9u" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 0.65rem; min-height: 42px; padding: 0.65rem 0.75rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 11px; background: rgba(255,255,255,0.07); color: #fff; text-decoration: none; font-size: 0.8rem; overflow-wrap: anywhere;"><i class="fab fa-instagram" style="color: #e5c27b; width: 18px; text-align: center;"></i> @apcn_abujachapter</a>
+                        <a href="https://vt.tiktok.com/ZSsb8uK6T/" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 0.65rem; min-height: 42px; padding: 0.65rem 0.75rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 11px; background: rgba(255,255,255,0.07); color: #fff; text-decoration: none; font-size: 0.8rem;"><i class="fab fa-tiktok" style="color: #e5c27b; width: 18px; text-align: center;"></i> APCN on TikTok</a>
+                        <a href="https://www.facebook.com/share/1AFakRnLBF/" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 0.65rem; min-height: 42px; padding: 0.65rem 0.75rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 11px; background: rgba(255,255,255,0.07); color: #fff; text-decoration: none; font-size: 0.8rem;"><i class="fab fa-facebook" style="color: #e5c27b; width: 18px; text-align: center;"></i> APCN on Facebook</a>
+                    </div>
+                </div>
             </div>
-
-            <div style="text-align: center; margin-top: 2rem;">
-                <h3 style="font-family: var(--font-serif); font-size: 1.8rem; color: var(--green-dark); font-style: italic; margin-bottom: 0.5rem;">Great Nigerian Chefs</h3>
-                <h4 style="font-family: var(--font-heading); font-size: 1rem; font-weight: 800; letter-spacing: 2px; color: var(--red);">GOOD FOOD. HEALTHY NATION.</h4>
+                
             </div>
 
             <div style="margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center;">
                 <div>
-                    <h4 style="font-family: var(--font-heading); color: var(--green-dark); margin-bottom: 0.5rem;">Connect with APCN</h4>
-                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.8;">
-                        <i class="fas fa-globe" style="color: var(--gold); width: 20px;"></i> www.apcn.org.ng<br>
-                        <i class="fas fa-envelope" style="color: var(--gold); width: 20px;"></i> info@apcn.org.ng<br>
-                        <i class="fab fa-instagram" style="color: var(--gold); width: 20px;"></i> @apcn_national
-                    </p>
-                </div>
-                <div class="img-placeholder" style="width: 80px; height: 80px; border-radius: 4px;">
-                    <i class="fas fa-qrcode" style="font-size: 2rem;"></i>
-                </div>
+               
             </div>
         </div>
     </div>
 
     <!-- ══════════════════════════════════════════
-         PAGE 18: BACK COVER
+         PAGE 18: BACK COVER (IMAGE-BASED — r2.jpeg)
          ══════════════════════════════════════════ -->
-    <div class="page back-cover">
-        <div class="page-content" style="justify-content: center;">
-            <div class="cover-logo">
-                <!-- REPLACE SRC WITH YOUR LOGO -->
-                <img style="border-radius: 50%;" src="./LOGO.jpg" alt="APCN Logo" />
-            </div>
-            <div class="cover-org" style="font-size: 1rem; margin-bottom: 0.5rem;">ASSOCIATION OF PROFESSIONAL CHEFS NIGERIA</div>
-            
-            <h2>GREAT NIGERIAN CHEFS</h2>
-            <p>Good Food. Healthy Nation.</p>
-            
-            <div class="contact-info">
-                <i class="fas fa-globe"></i> www.apcn.org.ng<br>
-                <i class="fas fa-envelope"></i> info@apcn.org.ng<br>
-                <i class="fab fa-instagram"></i> @apcn_national
-            </div>
-
-            <div style="margin-top: 3rem; font-size: 0.7rem; letter-spacing: 2px; opacity: 0.5; color: var(--gold);">
-                APCN | FIESTA & AWARD CEREMONY NIGHT
-            </div>
+    <div class="page back-cover-image">
+        <div class="page-content">
+            <img src="./r (2).jpeg" alt="APCN Fiesta & Award Ceremony Night Back Cover" />
         </div>
     </div>
 
